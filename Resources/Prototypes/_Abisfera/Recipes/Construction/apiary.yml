@@ -1,0 +1,27 @@
+- type: construction
+  id: Apiary
+  name: apiary
+  description: A wooden beehive.
+  graph: Apiary
+  startNode: start
+  targetNode: apiary
+  category: construction-category-structures
+  objectType: Structure
+  placementMode: SnapgridCenter
+  canRotate: false
+  conditions:
+    - !type:TileNotBlocked
+
+- type: constructionGraph
+  id: Apiary
+  start: start
+  graph:
+    - node: start
+      edges:
+        - to: apiary
+          steps:
+            - material: WoodPlank
+              amount: 15
+              doAfter: 5
+    - node: apiary
+      entity: Apiary

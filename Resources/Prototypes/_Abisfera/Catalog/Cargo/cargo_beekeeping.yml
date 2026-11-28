@@ -1,0 +1,22 @@
+- type: cargoProduct
+  id: BeekeepingSupplies
+  icon:
+    sprite: Objects/Misc/honeycomb_frame.rsi
+    state: icon
+  product: CrateBeekeepingSupplies
+  cost: 3000
+  category: cargoproduct-category-name-service
+  group: market
+
+- type: entity
+  id: CrateBeekeepingSupplies
+  parent: CrateGenericSteel
+  name: beekeeping supplies crate
+  description: Contains honeycomb frames and a queen bee packet.
+  components:
+  - type: StorageFill
+    contents:
+      - id: HoneycombFrame
+        amount: 3
+      - id: QueenBeePacket
+        amount: 1
