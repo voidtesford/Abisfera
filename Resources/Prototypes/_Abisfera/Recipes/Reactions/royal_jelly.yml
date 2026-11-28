@@ -1,0 +1,17 @@
+- type: reaction
+  id: RoyalJelly
+  reactants:
+    Honey:
+      amount: 1
+    Omnizine:
+      amount: 1
+    Dylovene:
+      amount: 1
+    Bicaridine:
+      amount: 1
+    RobustHarvest:
+      amount: 1
+    Slime:
+      amount: 1
+  products:
+    RoyalJelly: 1

@@ -23,6 +23,13 @@
   id: Botany
   name: guide-entry-botany
   text: "/ServerInfo/Guidebook/Service/Botany.xml"
+  children:
+  - Beekeeping
+
+- type: guideEntry
+  id: Beekeeping
+  name: guide-entry-beekeeping
+  text: "/ServerInfo/_Abisfera/Guidebook/Beekeeping.xml"
 
 - type: guideEntry
   id: Chef

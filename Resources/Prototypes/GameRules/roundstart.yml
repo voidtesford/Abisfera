@@ -264,7 +264,7 @@
   - type: AntagSelection
     selectionTime: PostPlayerSpawn # Goobstation
     definitions:
-    - prefRoles: [ Traitor ]
+    - prefRoles: [ Traitor, Vampire ]
       blacklist: # Goobstation
         components:
         - CommandStaff

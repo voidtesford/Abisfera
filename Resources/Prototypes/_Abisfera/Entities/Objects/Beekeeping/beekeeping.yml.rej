@@ -1,0 +1,14 @@
+diff a/Resources/Prototypes/_Abisfera/Entities/Objects/Beekeeping/beekeeping.yml b/Resources/Prototypes/_Abisfera/Entities/Objects/Beekeeping/beekeeping.yml	(rejected hunks)
+@@ -126,3 +126,12 @@
+     sprite: _Abisfera/Clothing/Head/beekeeperhat.rsi
+   - type: Clothing
+     sprite: _Abisfera/Clothing/Head/beekeeperhat.rsi
++
++
++- type: reagent
++  id: RoyalJelly
++  name: royal jelly
++  desc: A rare bee product used to create new queens.
++  physicalDesc: thick
++  flavor: sweet
++  color: "#39FF14"

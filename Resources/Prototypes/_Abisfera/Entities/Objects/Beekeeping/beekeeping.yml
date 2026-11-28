@@ -1,0 +1,116 @@
+- type: entity
+  id: Apiary
+  name: apiary
+  description: A wooden beehive used for keeping bees and producing honey.
+  parent: BaseStructure
+  components:
+  - type: Sprite
+    sprite: Structures/Decoration/apiary.rsi
+    state: icon
+  - type: InteractionOutline
+  - type: Beehive
+    maxFrames: 3
+    productionInterval: 45
+    beeCount: 5
+  - type: ContainerContainer
+    containers:
+      frames: !type:Container
+        capacity: 3
+      honey: !type:Container
+        capacity: 10
+
+- type: entity
+  id: HoneycombFrame
+  name: honeycomb frame
+  description: A wooden frame that bees use to build honeycombs. More frames = faster honey production.
+  parent: BaseItem
+  components:
+  - type: Sprite
+    sprite: Objects/Misc/honeycomb_frame.rsi
+    state: icon
+  - type: Item
+    size: Small
+  - type: HoneycombFrame
+
+- type: entity
+  id: QueenBeePacket
+  name: queen bee packet
+  description: A small packet containing a queen bee. Use it on an apiary to start a colony.
+  parent: BaseItem
+  components:
+  - type: Sprite
+    sprite: Objects/Misc/queen_bee.rsi
+    state: icon
+  - type: Item
+    size: Tiny
+  - type: QueenBee
+
+- type: entity
+  id: Honeycomb
+  name: honeycomb
+  description: A piece of honeycomb filled with honey.
+  parent: BaseItem
+  components:
+  - type: Sprite
+    sprite: Objects/Consumable/Food/honeycomb.rsi
+    state: icon
+  - type: Item
+    size: Tiny
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 15
+        reagents:
+        - ReagentId: Honey
+          Quantity: 5
+
+- type: entity
+  id: RoyalJelly
+  name: royal jelly
+  description: A rare substance used to create new queens. Requires 5 units.
+  parent: BaseItem
+  components:
+  - type: Sprite
+    sprite: Objects/Consumable/Food/snacks.rsi
+    state: honeybun
+  - type: Item
+    size: Tiny
+  - type: RoyalJelly
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 10
+        reagents:
+        - ReagentId: RoyalJelly
+          Quantity: 5
+
+- type: reagent
+  id: Honey
+  name: honey
+  desc: Sweet golden honey produced by bees. A very weak healing agent.
+  physicalDesc: viscous
+  flavor: sweet
+  color: "#E8A317"
+  metabolisms:
+    Food:
+      effects:
+      - !type:SatiateHunger
+        factor: 1.2
+    Medicine:
+      effects:
+      - !type:HealthChange
+        damage:
+          types:
+            Blunt: -0.4
+            Slash: -0.4
+            Piercing: -0.4
+            Poison: -0.3
+            Heat: -0.3
+
+- type: reagent
+  id: RoyalJelly
+  name: royal jelly
+  desc: A rare bee product used to create new queens.
+  physicalDesc: thick
+  flavor: sweet
+  color: "#39FF14"
