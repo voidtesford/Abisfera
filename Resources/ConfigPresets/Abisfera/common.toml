@@ -27,7 +27,7 @@ enabled = true
 rules_file = "CorvaxRuleset"
 
 [discord]
-rich_main_icon_id = "corvax"
+rich_main_icon_id = "abisfera"
 
 [admin]
 see_own_notes = true
