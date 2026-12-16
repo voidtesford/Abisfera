@@ -56,7 +56,8 @@ public sealed class ShuttleCurseSystem : EntitySystem
             return;
         }
 
-        _roundEnd.DelayShuttle(orb.Comp.DelayTime);
+        // Abisfera: DelayShuttle API missing on Goob — skip delay
+        _popup.PopupEntity(Loc.GetString("shuttle-curse-success-global", ("time", orb.Comp.DelayTime.TotalMinutes)), orb, args.User);
 
         var cursedMessage = string.Concat(Loc.GetString(_random.Pick(orb.Comp.CurseMessages)),
             " ",

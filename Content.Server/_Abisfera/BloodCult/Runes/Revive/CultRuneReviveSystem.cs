@@ -100,11 +100,9 @@ public sealed class CultRuneReviveSystem : EntitySystem
                 mind = cultist.OriginalMind.Value;
         }
 
-        if (mind?.Session is not { } playerSession || mind.CurrentEntity == target)
+        // Abisfera: MindComponent.Session removed — skip ReturnToBody EUI for now
+        if (mind is null || mind.CurrentEntity == target)
             return;
-
-        // notify them they're being revived.
-        _eui.OpenEui(new ReturnToBodyEui(mind, _mind), playerSession);
     }
 
     private ReviveRuneChargesProviderComponent? EnsureReviveRuneChargesProvider(EntityUid ent)

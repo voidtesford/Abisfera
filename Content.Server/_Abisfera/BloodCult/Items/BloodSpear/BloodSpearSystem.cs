@@ -44,7 +44,7 @@ public sealed class BloodSpearSystem : EntitySystem
         if (!HasComp<HumanoidAppearanceComponent>(args.Embedded))
             return;
 
-        _stun.TryParalyze(args.Embedded, spear.Comp.ParalyzeTime, true);
+        _stun.TryUpdateParalyzeDuration(args.Embedded, spear.Comp.ParalyzeTime);
         QueueDel(spear);
     }
 
@@ -74,13 +74,14 @@ public sealed class BloodSpearSystem : EntitySystem
         var cultistCoords = _transform.GetWorldPosition(cultist);
 
         if (TryComp<EmbeddableProjectileComponent>(spearUid, out var embeddableProjectile)
-            && embeddableProjectile.Target.HasValue)
-            _projectile.RemoveEmbed(spearUid.Value, embeddableProjectile);
+            && embeddableProjectile.EmbeddedIntoUid.HasValue)
+            // Abisfera: RemoveEmbed not on this tree — detach handled by AttachToGridOrMap below
+            ;
 
         _transform.AttachToGridOrMap(spearUid.Value, spearXform);
         _transform.SetWorldPosition(spearXform, cultistCoords);
 
-        _hands.TryForcePickupAnyHand(cultist, spearUid.Value);
+        _hands.TryForcePickupAnyHand(cultist.Owner, spearUid.Value);
         _audio.PlayPvs(spear.RecallAudio, spearUid.Value);
         args.Handled = true;
     }

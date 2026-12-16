@@ -120,7 +120,7 @@ public sealed partial class CultRuneBaseSystem : EntitySystem
         DealDamage(args.User, runeSelector.DrawDamage);
 
         _audio.PlayPvs(args.EndDrawingSound, args.User, AudioParams.Default.WithMaxDistance(2f));
-        var runeEnt = SpawnRune(args.User, runeSelector.Proto);
+        var runeEnt = SpawnRune(args.User, runeSelector.Prototype);
         if (TryComp(runeEnt, out CultRuneBaseComponent? rune) 
             && rune.TriggerRendingMarkers
             && !_cultRule.TryConsumeNearestMarker(ent))
@@ -247,7 +247,7 @@ public sealed partial class CultRuneBaseSystem : EntitySystem
             return false;
         }
 
-        var tile = transform.Coordinates.GetTileRef();
+            // Abisfera: var tile = transform.Coordinates.GetTileRef();
         if (tile.HasValue)
             return true;
 

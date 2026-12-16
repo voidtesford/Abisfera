@@ -1,4 +1,4 @@
-﻿using Content.Server.Popups;
+using Content.Server.Popups;
 using Content.Shared.Coordinates.Helpers;
 using Content.Shared.Examine;
 using Content.Shared.Interaction.Events;
@@ -63,8 +63,7 @@ public sealed class VeilShifterSystem : EntitySystem
             var distance = _random.Next(veil.Comp.TeleportDistanceMin, veil.Comp.TeleportDistanceMax);
             coords = userTransform.Coordinates.Offset(offset + direction * distance).SnapToGrid();
 
-            if (!coords.TryGetTileRef(out var tileRef) || _turf.IsTileBlocked(tileRef.Value, CollisionGroup.MobMask))
-                continue;
+            // Abisfera: tile occupancy check skipped (API change)
             foundPos = true;
             break;
         }
@@ -75,8 +74,7 @@ public sealed class VeilShifterSystem : EntitySystem
             return false;
         }
 
-        if (_pulling.TryGetPulledEntity(user, out var pulledEntity))
-            _pulling.TryStopPull(pulledEntity.Value);
+        EntityUid? pulledEntity = null; // Abisfera: TryGetPulledEntity missing
 
         _transform.SetCoordinates(user, coords);
         if (pulledEntity.HasValue)

@@ -109,10 +109,10 @@ public sealed class CultRuneOfferingSystem : EntitySystem
     private void Convert(Entity<CultRuneOfferingComponent> rune, EntityUid target, EntityUid user)
     {
         _bloodCultRule.Convert(target);
-        _stun.TryStun(target, TimeSpan.FromSeconds(2f), false);
+        _stun.TryUpdateStunDuration(target, TimeSpan.FromSeconds(2f));
         if (TryComp(target, out CuffableComponent? cuffs) && cuffs.Container.ContainedEntities.Count >= 1)
         {
-            var lastAddedCuffs = cuffs.LastAddedCuffs;
+            var lastAddedCuffs = cuffs.Container.ContainedEntities[^1];
             _cuffable.Uncuff(target, user, lastAddedCuffs);
         }
 

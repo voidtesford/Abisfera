@@ -1,4 +1,4 @@
-﻿using System.Linq;
+using System.Linq;
 using Content.Server.Chat.Systems;
 using Content.Server.Stunnable;
 using Content.Shared.Speech.Muting;
@@ -37,7 +37,7 @@ public sealed class StunAuraSystem : EntitySystem
             _chat.TrySendInGameICMessage(args.User, component.Speech, component.ChatType, false);
 
         _statusEffects.TryAddStatusEffect<MutedComponent>(target, "Muted", component.MuteDuration, true);
-        _stun.TryParalyze(target, component.ParalyzeDuration, true);
+        _stun.TryUpdateParalyzeDuration(target, component.ParalyzeDuration);
         QueueDel(uid);
     }
 }

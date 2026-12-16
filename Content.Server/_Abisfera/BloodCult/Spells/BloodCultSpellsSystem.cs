@@ -107,7 +107,7 @@ public sealed class BloodCultSpellsSystem : EntitySystem
         {
             if (EntityUid.TryParse(args.SelectedItem, out var actionUid))
             {
-                _actions.RemoveAction(cultist, actionUid);
+                _actions.RemoveAction(cultist.Owner, actionUid);
                 cultist.Comp.SelectedSpells.Remove(actionUid);
             }
 
@@ -159,7 +159,7 @@ public sealed class BloodCultSpellsSystem : EntitySystem
         if (ev.Handled)
             return;
 
-        _empSystem.EmpPulse(_transform.GetMapCoordinates(ev.Performer), ev.Range, ev.EnergyConsumption, ev.Duration);
+        _empSystem.EmpPulse(_transform.GetMapCoordinates(ev.Performer), ev.Range, ev.EnergyConsumption, TimeSpan.FromSeconds(ev.Duration));
         ev.Handled = true;
     }
 
@@ -174,7 +174,7 @@ public sealed class BloodCultSpellsSystem : EntitySystem
             if (!_hands.TryPickupAnyHand(ev.Performer, entity) && !ev.Force)
             {
                 _popup.PopupEntity(Loc.GetString("cult-magic-no-empty-hand"), ev.Performer, ev.Performer);
-                _actions.SetCooldown(ev.Action, TimeSpan.FromSeconds(1));
+                _actions.SetCooldown((EntityUid?)ev.Action, TimeSpan.FromSeconds(1));
                 QueueDel(entity);
                 return;
             }
@@ -195,9 +195,6 @@ public sealed class BloodCultSpellsSystem : EntitySystem
 
     private void SelectBloodSpells(Entity<BloodCultSpellsHolderComponent> cultist)
     {
-        if (!_proto.TryIndex(cultist.Comp.PowersPoolPrototype, out var pool))
-            return;
-
         if (cultist.Comp.SelectedSpells.Count >= cultist.Comp.MaxSpells)
         {
             _popup.PopupEntity(Loc.GetString("blood-cult-spells-too-many"), cultist, cultist, PopupType.Medium);
@@ -206,8 +203,21 @@ public sealed class BloodCultSpellsSystem : EntitySystem
 
         cultist.Comp.AddSpellsMode = true;
 
+        // Abisfera: hardcoded pool (no psionicPowerPool prototype on this tree)
+        string[] spellPool =
+        [
+            "ActionBloodCultStun",
+            "ActionBloodCultTeleport",
+            "ActionBloodCultEmp",
+            "ActionBloodCultShadowShackles",
+            "ActionBloodCultTwistedConstruction",
+            "ActionBloodCultSummonCombatEquipment",
+            "ActionBloodCultSummonRitualDagger",
+            "ActionBloodCultBloodRites",
+        ];
+
         var radialList = new List<RadialSelectorEntry>();
-        foreach (var spellId in pool.Powers)
+        foreach (var spellId in spellPool)
         {
             var entry = new RadialSelectorEntry
             {
