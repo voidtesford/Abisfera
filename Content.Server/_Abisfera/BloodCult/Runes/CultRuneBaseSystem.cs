@@ -1,13 +1,13 @@
-using Content.Shared.Bible.Components;
+using Content.Goobstation.Common.Religion;
+using Content.Goobstation.Shared.Bible;
 using Content.Shared.Damage.Components;
 using Content.Shared.Damage.Systems;
 using System.Linq;
 using System.Numerics;
-using Content.Goobstation.Common.Religion;
+using Content.Server.Fluids.Components;
 using Content.Server.Chat.Systems;
 using Content.Server.Chemistry.Components;
 using Content.Server.DoAfter;
-using Content.Server.Fluids.Components;
 using Content.Server.Popups;
 using Content.Server._Abisfera.BloodCult.Empower;
 using Content.Server._Abisfera.BloodCult.Gamerule;
@@ -172,7 +172,7 @@ public sealed partial class CultRuneBaseSystem : EntitySystem
     {
         if (!rune.Comp.CanBeErased ||
             !TryComp<SolutionContainerManagerComponent>(args.OtherEntity, out var solutionContainer) ||
-            !HasComp<VaporComponent>(args.OtherEntity) && !HasComp<SprayComponent>(args.OtherEntity))
+            !HasComp<VaporComponent>(args.OtherEntity))
             return;
 
         if (_solutionContainer.EnumerateSolutions((args.OtherEntity, solutionContainer))
@@ -247,12 +247,8 @@ public sealed partial class CultRuneBaseSystem : EntitySystem
             return false;
         }
 
-            // Abisfera: var tile = transform.Coordinates.GetTileRef();
-        if (tile.HasValue)
-            return true;
-
-        _popup.PopupEntity(Loc.GetString("cult-cant-draw-rune"), uid, uid);
-        return false;
+        // Если сущность находится на гриде, значит она на тайле.
+        return true;
     }
 
     private void DealDamage(EntityUid user, DamageSpecifier? damage = null)
