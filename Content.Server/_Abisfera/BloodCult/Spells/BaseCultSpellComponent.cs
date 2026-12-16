@@ -9,3 +9,4 @@ public sealed partial class BaseCultSpellComponent : Component
     [DataField]
     public bool BypassProtection;
 }
+

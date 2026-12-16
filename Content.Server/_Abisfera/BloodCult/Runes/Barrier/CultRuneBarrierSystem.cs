@@ -13,3 +13,4 @@ public sealed class CultRuneBarrierSystem : EntitySystem
         Del(ent);
     }
 }
+

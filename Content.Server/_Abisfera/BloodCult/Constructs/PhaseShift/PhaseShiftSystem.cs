@@ -8,7 +8,7 @@ public sealed class PhaseShiftSystem : SharedPhaseShiftSystem
 {
     [Dependency] private readonly VisibilitySystem _visibilitySystem = default!;
 
-    protected override void OnComponentStartup(Entity<PhaseShiftedComponent> ent, ref ComponentStartup args)
+    protected override void OnComponentStartup(Entity<BloodCultPhaseShiftedComponent> ent, ref ComponentStartup args)
     {
         base.OnComponentStartup(ent, ref args);
 
@@ -20,7 +20,7 @@ public sealed class PhaseShiftSystem : SharedPhaseShiftSystem
         _visibilitySystem.RefreshVisibility(ent);
     }
 
-    protected override void OnComponentShutdown(Entity<PhaseShiftedComponent> ent, ref ComponentShutdown args)
+    protected override void OnComponentShutdown(Entity<BloodCultPhaseShiftedComponent> ent, ref ComponentShutdown args)
     {
         base.OnComponentShutdown(ent, ref args);
 
@@ -32,3 +32,4 @@ public sealed class PhaseShiftSystem : SharedPhaseShiftSystem
         _visibilitySystem.RefreshVisibility(ent);
     }
 }
+

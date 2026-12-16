@@ -1,4 +1,4 @@
-using Content.Shared.Damage.Components;
+﻿using Content.Shared.Damage.Components;
 using Content.Shared.Damage.Systems;
 using System.Linq;
 using Content.Goobstation.Common.Religion;
@@ -120,3 +120,4 @@ public sealed class CultRuneOfferingSystem : EntitySystem
         _damageable.TryChangeDamage(target, rune.Comp.ConvertHealing);
     }
 }
+

@@ -1,4 +1,4 @@
-using Content.Shared.Atmos.Components;
+﻿using Content.Shared.Atmos.Components;
 using Content.Shared.Body.Components;
 using System.Linq;
 using System.Numerics;
@@ -86,3 +86,4 @@ public sealed class CultRuneBloodBoilSystem : EntitySystem
         _gun.ShootProjectile(projectileEntity, direction, Vector2.Zero, ent, ent, ent.Comp.ProjectileSpeed);
     }
 }
+

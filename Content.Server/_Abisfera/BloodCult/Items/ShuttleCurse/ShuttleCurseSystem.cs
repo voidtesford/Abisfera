@@ -80,3 +80,4 @@ public sealed class ShuttleCurseSystem : EntitySystem
         return !mapUid.HasValue ? null : EnsureComp<ShuttleCurseProviderComponent>(mapUid.Value);
     }
 }
+

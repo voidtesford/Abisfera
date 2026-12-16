@@ -1,4 +1,4 @@
-using Content.Shared.Containers.ItemSlots;
+﻿using Content.Shared.Containers.ItemSlots;
 using Content.Shared._White.RadialSelector;
 
 namespace Content.Server._Abisfera.BloodCult.Constructs.Shell;
@@ -27,3 +27,4 @@ public sealed partial class ConstructShellComponent : Component
         new() { Prototype = "ConstructWraithHoly", }
     };
 }
+

@@ -1,4 +1,4 @@
-using Content.Server.Hands.Systems;
+﻿using Content.Server.Hands.Systems;
 using Content.Server.Popups;
 using Content.Shared.Interaction;
 using Content.Shared.Item;
@@ -83,3 +83,4 @@ public sealed class VoidTorchSystem : EntitySystem
             _appearance.SetData(torch, GenericCultVisuals.State, false);
     }
 }
+

@@ -1,4 +1,4 @@
-using Content.Shared.Damage.Components;
+﻿using Content.Shared.Damage.Components;
 using Content.Shared.Damage.Systems;
 using System.Linq;
 using System.Numerics;
@@ -138,3 +138,4 @@ public sealed class PylonSystem : EntitySystem
         }
     }
 }
+

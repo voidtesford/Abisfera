@@ -15,3 +15,4 @@ public sealed partial class ShadowShacklesAuraComponent : BaseAuraComponent
     [DataField]
     public TimeSpan KnockdownDuration = TimeSpan.FromSeconds(1);
 }
+

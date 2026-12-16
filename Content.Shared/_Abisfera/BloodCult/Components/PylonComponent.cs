@@ -56,3 +56,4 @@ public sealed partial class PylonComponent : Component
     [ViewVariables(VVAccess.ReadOnly)]
     public float HealingAccumulator = 0;
 }
+

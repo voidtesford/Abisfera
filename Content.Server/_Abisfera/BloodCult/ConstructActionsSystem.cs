@@ -5,7 +5,7 @@ using Robust.Server.Audio;
 using Robust.Server.GameObjects;
 using Robust.Shared.Map;
 using Robust.Shared.Map.Components;
-using PhaseShiftedComponent = Content.Shared._Abisfera.BloodCult.Constructs.PhaseShift.PhaseShiftedComponent;
+using BloodCultPhaseShiftedComponent = Content.Shared._Abisfera.BloodCult.Constructs.PhaseShift.BloodCultPhaseShiftedComponent;
 
 namespace Content.Server._Abisfera.BloodCult;
 
@@ -57,7 +57,7 @@ public sealed class ConstructActionsSystem : EntitySystem
         if (args.Handled)
             return;
 
-        if (_statusEffects.TryAddStatusEffect<PhaseShiftedComponent>(
+        if (_statusEffects.TryAddStatusEffect<BloodCultPhaseShiftedComponent>(
             args.Performer,
             args.StatusEffectId,
             args.Duration,
@@ -65,3 +65,4 @@ public sealed class ConstructActionsSystem : EntitySystem
             args.Handled = true;
     }
 }
+

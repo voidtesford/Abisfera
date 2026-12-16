@@ -1,4 +1,4 @@
-using Content.Shared.Humanoid;
+﻿using Content.Shared.Humanoid;
 using Content.Shared.Movement.Pulling.Components;
 using Content.Shared.Movement.Pulling.Systems;
 using Content.Shared._Abisfera.BloodCult.BloodCultist;
@@ -53,3 +53,4 @@ public sealed partial class CultRuneBaseSystem
         // Abisfera: TryGetPulledEntity missing
     }
 }
+

@@ -2,3 +2,4 @@
 
 [RegisterComponent]
 public sealed partial class BloodCultBarrierComponent : Component;
+

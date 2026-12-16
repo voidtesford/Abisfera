@@ -1,4 +1,4 @@
-using Content.Shared.Damage;
+﻿using Content.Shared.Damage;
 using Content.Goobstation.Maths.FixedPoint;
 using Robust.Shared.Prototypes;
 
@@ -47,3 +47,4 @@ public sealed partial class CultRuneOfferingComponent : Component
         }
     };
 }
+

@@ -31,3 +31,4 @@ public sealed partial class CultRuneRendingComponent : Component
     /// </summary>
     public Entity<AudioComponent>? AudioEntity;
 }
+

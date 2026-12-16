@@ -1,4 +1,4 @@
-using Content.Shared.Actions.Components;
+﻿using Content.Shared.Actions.Components;
 using Content.Server.Actions;
 using Content.Server.DoAfter;
 using Content.Server.Emp;
@@ -271,3 +271,4 @@ public sealed class BloodCultSpellsSystem : EntitySystem
 
     #endregion
 }
+

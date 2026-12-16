@@ -1,4 +1,4 @@
-using Content.Shared.Doors;
+﻿using Content.Shared.Doors;
 using Content.Shared.Prying.Components;
 using Content.Shared._Abisfera.BloodCult.BloodCultist;
 using Content.Shared._Abisfera.BloodCult.Constructs;
@@ -34,3 +34,4 @@ public sealed class RunedDoorSystem : EntitySystem
         return HasComp<BloodCultistComponent>(user) || HasComp<ConstructComponent>(user);
     }
 }
+

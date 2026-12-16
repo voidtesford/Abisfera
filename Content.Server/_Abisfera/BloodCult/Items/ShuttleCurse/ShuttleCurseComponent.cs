@@ -27,3 +27,4 @@ public sealed partial class ShuttleCurseComponent : Component
         "shuttle-curse-message-11",
     };
 }
+

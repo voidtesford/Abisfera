@@ -100,3 +100,4 @@ public sealed class BloodCultistSystem : EntitySystem
         return visibleToGhost && HasComp<GhostComponent>(uid);
     }
 }
+

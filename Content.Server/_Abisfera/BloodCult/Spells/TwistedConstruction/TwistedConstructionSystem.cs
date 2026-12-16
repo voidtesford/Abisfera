@@ -49,3 +49,4 @@ public sealed class TwistedConstructionSystem : EntitySystem
         QueueDel(target);
     }
 }
+

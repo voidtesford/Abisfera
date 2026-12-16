@@ -1,4 +1,4 @@
-using Content.Server.DoAfter;
+﻿using Content.Server.DoAfter;
 using Content.Server._Abisfera.BloodCult.Runes;
 using Content.Server._Abisfera.BloodCult.Runes.Teleport;
 using Content.Shared.DoAfter;
@@ -74,3 +74,4 @@ public sealed class BloodCultTeleportSpellSystem : EntitySystem
         _audio.PlayPvs(ev.TeleportInSound, rune);
     }
 }
+

@@ -1,4 +1,4 @@
-using System.Linq;
+﻿using System.Linq;
 using System.Numerics;
 using Content.Server._Abisfera.BloodCult.Spells;
 using Content.Shared.Alert;
@@ -86,3 +86,4 @@ public sealed class BloodCultEmpoweredSystem : EntitySystem
         return tilesRefs.Any(tileRef => tileRef.Tile.TypeId == cultTile.TileId);
     }
 }
+

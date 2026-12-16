@@ -8,3 +8,4 @@ public sealed partial class CultRuneSummonComponent : Component
     [DataField]
     public SoundPathSpecifier TeleportSound = new("/Audio/WhiteDream/BloodCult/veilin.ogg");
 }
+

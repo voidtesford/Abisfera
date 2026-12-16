@@ -45,3 +45,4 @@ public sealed partial class DrawRuneDoAfter : SimpleDoAfterEvent
     public ProtoId<RuneSelectorPrototype> Rune;
     public SoundSpecifier EndDrawingSound;
 }
+

@@ -1,4 +1,4 @@
-using Content.Shared.DoAfter;
+﻿using Content.Shared.DoAfter;
 using Robust.Shared.Prototypes;
 
 namespace Content.Server._Abisfera.BloodCult.Spells;
@@ -28,3 +28,4 @@ public sealed partial class BloodCultSpellsHolderComponent : Component
     /// </summary>
     public bool AddSpellsMode = true;
 }
+

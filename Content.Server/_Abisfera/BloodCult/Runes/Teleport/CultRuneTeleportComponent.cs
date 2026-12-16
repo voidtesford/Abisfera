@@ -17,3 +17,4 @@ public sealed partial class CultRuneTeleportComponent : Component
     [DataField]
     public SoundPathSpecifier TeleportOutSound = new("/Audio/WhiteDream/BloodCult/veilout.ogg");
 }
+

@@ -24,3 +24,4 @@ public sealed partial class CultRuneBloodBoilComponent : Component
     [DataField]
     public SoundSpecifier ActivationSound = new SoundPathSpecifier("/Audio/WhiteDream/BloodCult/magic.ogg");
 }
+

@@ -1,4 +1,4 @@
-using System.Linq;
+﻿using System.Linq;
 using Content.Server.Administration.Managers;
 using Content.Server.Chat.Managers;
 using Content.Server.Chat.Systems;
@@ -78,3 +78,4 @@ public sealed class BloodCultChatSystem : EntitySystem
         return understood.Any(language => language.Id == languageId);
     }
 }
+

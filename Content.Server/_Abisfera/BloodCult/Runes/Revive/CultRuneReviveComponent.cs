@@ -1,4 +1,4 @@
-using Content.Shared.Damage;
+﻿using Content.Shared.Damage;
 using Content.Goobstation.Maths.FixedPoint;
 
 namespace Content.Server._Abisfera.BloodCult.Runes.Revive;
@@ -24,3 +24,4 @@ public sealed partial class CultRuneReviveComponent : Component
         }
     };
 }
+

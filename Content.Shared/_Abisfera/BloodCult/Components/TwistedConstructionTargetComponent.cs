@@ -12,3 +12,4 @@ public sealed partial class TwistedConstructionTargetComponent : Component
     [DataField]
     public TimeSpan DoAfterDelay = TimeSpan.FromSeconds(2);
 }
+

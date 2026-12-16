@@ -7,10 +7,10 @@ using Robust.Shared.Utility;
 namespace Content.Shared._Abisfera.BloodCult.Constructs.PhaseShift;
 
 [RegisterComponent]
-public sealed partial class PhaseShiftedComponent : Component
+public sealed partial class BloodCultPhaseShiftedComponent : Component
 {
     [DataField]
-    public ProtoId<StatusEffectPrototype> StatusEffectId = "PhaseShifted";
+    public ProtoId<StatusEffectPrototype> StatusEffectId = "BloodCultPhaseShifted";
 
     [DataField]
     public float MovementSpeedBuff = 1.5f;

@@ -14,3 +14,4 @@ public sealed partial class CultItemComponent : Component
     [DataField]
     public TimeSpan KnockdownDuration = TimeSpan.FromSeconds(2);
 }
+

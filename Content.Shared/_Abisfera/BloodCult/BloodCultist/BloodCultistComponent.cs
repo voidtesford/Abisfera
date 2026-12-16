@@ -1,4 +1,4 @@
-using System.Threading;
+﻿using System.Threading;
 using Content.Shared.Antag;
 using Content.Goobstation.Maths.FixedPoint;
 using Content.Shared._EinsteinEngines.Language;
@@ -40,3 +40,4 @@ public sealed partial class BloodCultistComponent : Component
 
     public CancellationTokenSource? DeconvertToken { get; set; }
 }
+

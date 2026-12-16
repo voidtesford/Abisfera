@@ -1,4 +1,4 @@
-using Content.Shared.Blocking;
+﻿using Content.Shared.Blocking;
 using Content.Shared.Ghost;
 using Content.Shared.Hands.EntitySystems;
 using Content.Shared.Interaction;
@@ -81,3 +81,4 @@ public sealed class CultItemSystem : EntitySystem
 
     private bool CanUse(EntityUid? uid) => HasComp<BloodCultistComponent>(uid) || HasComp<GhostComponent>(uid);
 }
+

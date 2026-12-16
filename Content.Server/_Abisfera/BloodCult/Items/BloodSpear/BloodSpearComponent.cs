@@ -23,3 +23,4 @@ public sealed partial class BloodSpearComponent : Component
         new ResPath("/Audio/WhiteDream/BloodCult/rites.ogg"),
         AudioParams.Default.WithVolume(-3));
 }
+

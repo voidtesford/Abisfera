@@ -25,16 +25,16 @@ public abstract class SharedPhaseShiftSystem : EntitySystem
 
     public override void Initialize()
     {
-        SubscribeLocalEvent<PhaseShiftedComponent, ComponentStartup>(OnComponentStartup);
+        SubscribeLocalEvent<BloodCultPhaseShiftedComponent, ComponentStartup>(OnComponentStartup);
 
-        SubscribeLocalEvent<PhaseShiftedComponent, RefreshMovementSpeedModifiersEvent>(OnRefresh);
-        SubscribeLocalEvent<PhaseShiftedComponent, AttackAttemptEvent>(OnAttackAttempt);
-        SubscribeLocalEvent<PhaseShiftedComponent, ThrowAttemptEvent>(OnThrowAttempt);
+        SubscribeLocalEvent<BloodCultPhaseShiftedComponent, RefreshMovementSpeedModifiersEvent>(OnRefresh);
+        SubscribeLocalEvent<BloodCultPhaseShiftedComponent, AttackAttemptEvent>(OnAttackAttempt);
+        SubscribeLocalEvent<BloodCultPhaseShiftedComponent, ThrowAttemptEvent>(OnThrowAttempt);
 
-        SubscribeLocalEvent<PhaseShiftedComponent, ComponentShutdown>(OnComponentShutdown);
+        SubscribeLocalEvent<BloodCultPhaseShiftedComponent, ComponentShutdown>(OnComponentShutdown);
     }
 
-    protected virtual void OnComponentStartup(Entity<PhaseShiftedComponent> ent, ref ComponentStartup args)
+    protected virtual void OnComponentStartup(Entity<BloodCultPhaseShiftedComponent> ent, ref ComponentStartup args)
     {
         var pos = _transform.GetMapCoordinates(ent);
         Spawn(ent.Comp.PhaseInEffect, pos);
@@ -58,22 +58,22 @@ public abstract class SharedPhaseShiftSystem : EntitySystem
         _movement.RefreshMovementSpeedModifiers(ent);
     }
 
-    private void OnRefresh(Entity<PhaseShiftedComponent> ent, ref RefreshMovementSpeedModifiersEvent args) =>
+    private void OnRefresh(Entity<BloodCultPhaseShiftedComponent> ent, ref RefreshMovementSpeedModifiersEvent args) =>
         args.ModifySpeed(ent.Comp.MovementSpeedBuff, ent.Comp.MovementSpeedBuff);
 
-    private void OnAttackAttempt(Entity<PhaseShiftedComponent> ent, ref AttackAttemptEvent args)
+    private void OnAttackAttempt(Entity<BloodCultPhaseShiftedComponent> ent, ref AttackAttemptEvent args)
     {
         if (_statusEffects.HasStatusEffect(ent, ent.Comp.StatusEffectId))
             _statusEffects.TryRemoveStatusEffect(ent, ent.Comp.StatusEffectId);
     }
 
-    private void OnThrowAttempt(Entity<PhaseShiftedComponent> ent, ref ThrowAttemptEvent args)
+    private void OnThrowAttempt(Entity<BloodCultPhaseShiftedComponent> ent, ref ThrowAttemptEvent args)
     {
         if (_statusEffects.HasStatusEffect(ent, ent.Comp.StatusEffectId))
             _statusEffects.TryRemoveStatusEffect(ent, ent.Comp.StatusEffectId);
     }
 
-    protected virtual void OnComponentShutdown(Entity<PhaseShiftedComponent> ent, ref ComponentShutdown args)
+    protected virtual void OnComponentShutdown(Entity<BloodCultPhaseShiftedComponent> ent, ref ComponentShutdown args)
     {
         Spawn(ent.Comp.PhaseOutEffect, _transform.GetMapCoordinates(ent));
         _audio.PlayPvs(ent.Comp.PhaseOutSound, ent);
@@ -93,3 +93,4 @@ public abstract class SharedPhaseShiftSystem : EntitySystem
         _movement.RefreshMovementSpeedModifiers(ent);
     }
 }
+

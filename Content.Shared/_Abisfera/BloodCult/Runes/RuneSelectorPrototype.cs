@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 using Content.Shared.Damage;
 using Robust.Shared.Prototypes;
 
@@ -28,3 +28,4 @@ public sealed partial class RuneSelectorPrototype : IPrototype
     [DataField]
     public DamageSpecifier DrawDamage = new() { DamageDict = new() { ["Slash"] = 15 } };
 }
+

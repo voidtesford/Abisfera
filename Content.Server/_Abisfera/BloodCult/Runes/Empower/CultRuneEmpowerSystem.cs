@@ -31,3 +31,4 @@ public sealed class CultRuneEmpowerSystem : EntitySystem
         AddComp(args.User, empowered);
     }
 }
+

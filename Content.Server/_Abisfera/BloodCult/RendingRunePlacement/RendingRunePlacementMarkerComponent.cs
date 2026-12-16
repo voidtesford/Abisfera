@@ -9,3 +9,4 @@ public sealed partial class RendingRunePlacementMarkerComponent : Component
     [DataField]
     public float DrawingRange = 10;
 }
+

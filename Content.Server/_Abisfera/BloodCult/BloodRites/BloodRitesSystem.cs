@@ -1,4 +1,4 @@
-using Content.Shared.Damage.Components;
+﻿using Content.Shared.Damage.Components;
 using Content.Shared.Damage.Systems;
 using Content.Shared.Body.Components;
 using Content.Server.Body.Components;
@@ -273,3 +273,4 @@ public sealed class BloodRitesSystem : EntitySystem
         }
     }
 }
+

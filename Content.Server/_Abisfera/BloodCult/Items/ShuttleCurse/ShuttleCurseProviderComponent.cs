@@ -9,3 +9,4 @@ public sealed partial class ShuttleCurseProviderComponent : Component
     [ViewVariables(VVAccess.ReadOnly)]
     public int CurrentUses = 0;
 }
+

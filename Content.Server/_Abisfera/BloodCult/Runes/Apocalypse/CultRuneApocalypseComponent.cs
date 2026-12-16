@@ -59,3 +59,4 @@ public sealed partial class CultRuneApocalypseComponent : Component
         ["KudzuGrowth"] = 2,
     };
 }
+

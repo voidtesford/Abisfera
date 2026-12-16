@@ -1,4 +1,4 @@
-using Content.Shared.Damage.Components;
+﻿using Content.Shared.Damage.Components;
 using Content.Shared.Damage.Systems;
 using System.Linq;
 using Content.Server.EUI;
@@ -100,7 +100,7 @@ public sealed class CultRuneReviveSystem : EntitySystem
                 mind = cultist.OriginalMind.Value;
         }
 
-        // Abisfera: MindComponent.Session removed — skip ReturnToBody EUI for now
+        // Abisfera: MindComponent.Session removed вЂ” skip ReturnToBody EUI for now
         if (mind is null || mind.CurrentEntity == target)
             return;
     }
@@ -111,3 +111,4 @@ public sealed class CultRuneReviveSystem : EntitySystem
         return !mapUid.HasValue ? null : EnsureComp<ReviveRuneChargesProviderComponent>(mapUid.Value);
     }
 }
+

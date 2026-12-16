@@ -19,3 +19,4 @@ public sealed partial class SoulShardComponent : Component
 
     public EntityUid? ShadeUid;
 }
+

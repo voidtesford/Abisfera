@@ -12,3 +12,4 @@ public enum ApocalypseRuneVisuals
     Used,
     Layer
 }
+

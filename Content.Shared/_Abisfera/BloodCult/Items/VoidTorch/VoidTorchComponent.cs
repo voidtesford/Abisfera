@@ -19,3 +19,4 @@ public sealed partial class VoidTorchComponent : Component
 
     public EntityUid? TargetItem;
 }
+

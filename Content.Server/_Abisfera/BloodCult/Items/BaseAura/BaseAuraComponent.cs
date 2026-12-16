@@ -10,3 +10,4 @@ public abstract partial class BaseAuraComponent : Component
     [DataField]
     public InGameICChatType ChatType = InGameICChatType.Whisper;
 }
+

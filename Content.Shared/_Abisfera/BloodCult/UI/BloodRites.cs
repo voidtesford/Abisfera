@@ -1,4 +1,4 @@
-using Content.Goobstation.Maths.FixedPoint;
+﻿using Content.Goobstation.Maths.FixedPoint;
 using Robust.Shared.Prototypes;
 using Robust.Shared.Serialization;
 
@@ -23,3 +23,4 @@ public sealed class BloodRitesMessage(EntProtoId selectedProto) : BoundUserInter
 {
     public EntProtoId SelectedProto = selectedProto;
 }
+

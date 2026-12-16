@@ -1,4 +1,4 @@
-using Content.Server.Mind;
+﻿using Content.Server.Mind;
 using Content.Server.Popups;
 using Content.Server._Abisfera.BloodCult.Constructs.SoulShard;
 using Content.Shared.Containers.ItemSlots;
@@ -114,3 +114,4 @@ public sealed class ConstructShellSystem : EntitySystem
         _slots.RemoveItemSlot(shell, shell.Comp.ShardSlot);
     }
 }
+

@@ -1,4 +1,4 @@
-using System.Linq;
+﻿using System.Linq;
 using Content.Server.Chat.Systems;
 using Content.Server.Stunnable;
 using Content.Shared.Speech.Muting;
@@ -41,3 +41,4 @@ public sealed class StunAuraSystem : EntitySystem
         QueueDel(uid);
     }
 }
+

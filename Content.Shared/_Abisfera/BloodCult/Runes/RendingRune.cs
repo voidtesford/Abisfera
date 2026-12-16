@@ -12,3 +12,4 @@ public enum RendingRuneVisuals
     Active,
     Layer
 }
+

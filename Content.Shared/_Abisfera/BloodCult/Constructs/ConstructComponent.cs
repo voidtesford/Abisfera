@@ -1,4 +1,4 @@
-using Content.Shared.Antag;
+﻿using Content.Shared.Antag;
 using Content.Shared._EinsteinEngines.Language;
 using Content.Shared.StatusIcon;
 using Robust.Shared.Prototypes;
@@ -34,3 +34,4 @@ public sealed partial class ConstructComponent : Component
 
     public List<EntityUid?> ActionEntities = new();
 }
+

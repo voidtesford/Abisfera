@@ -1,4 +1,4 @@
-using Content.Goobstation.Common.Religion;
+﻿using Content.Goobstation.Common.Religion;
 using Content.Goobstation.Shared.Bible;
 using Content.Shared.Damage.Components;
 using Content.Shared.Damage.Systems;
@@ -247,7 +247,7 @@ public sealed partial class CultRuneBaseSystem : EntitySystem
             return false;
         }
 
-        // Если сущность находится на гриде, значит она на тайле.
+        // Р•СЃР»Рё СЃСѓС‰РЅРѕСЃС‚СЊ РЅР°С…РѕРґРёС‚СЃСЏ РЅР° РіСЂРёРґРµ, Р·РЅР°С‡РёС‚ РѕРЅР° РЅР° С‚Р°Р№Р»Рµ.
         return true;
     }
 

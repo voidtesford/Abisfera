@@ -23,3 +23,4 @@ public sealed class BloodCultBarrierSystem : EntitySystem
         Del(args.Target);
     }
 }
+

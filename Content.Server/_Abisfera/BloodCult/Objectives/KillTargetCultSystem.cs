@@ -62,3 +62,4 @@ public sealed class KillTargetCultSystem : EntitySystem
         return Loc.GetString(title, ("targetName", targetName), ("job", jobName));
     }
 }
+

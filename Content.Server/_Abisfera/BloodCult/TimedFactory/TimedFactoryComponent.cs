@@ -1,4 +1,4 @@
-using Content.Shared._White.RadialSelector;
+﻿using Content.Shared._White.RadialSelector;
 
 namespace Content.Server._Abisfera.BloodCult.TimedFactory;
 
@@ -14,3 +14,4 @@ public sealed partial class TimedFactoryComponent : Component
     [ViewVariables(VVAccess.ReadOnly)]
     public float CooldownRemaining = 0;
 }
+

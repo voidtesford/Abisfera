@@ -33,3 +33,4 @@ public sealed partial class VeilShifterComponent : Component
     [ViewVariables(VVAccess.ReadOnly), DataField("teleportOutEffect")]
     public string? TeleportOutEffect = "CultTeleportOutEffect";
 }
+

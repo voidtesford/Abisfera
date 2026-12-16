@@ -9,3 +9,4 @@ public interface ISpeakSpell
     string? Speech { get; set; }
     InGameICChatType ChatType { get; }
 }
+

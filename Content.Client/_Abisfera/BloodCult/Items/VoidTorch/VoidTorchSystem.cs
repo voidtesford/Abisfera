@@ -1,4 +1,4 @@
-using Content.Client.Light.Components;
+﻿using Content.Client.Light.Components;
 using Content.Shared._Abisfera.BloodCult;
 using Content.Shared._Abisfera.BloodCult.Items.VoidTorch;
 using Robust.Client.GameObjects;
@@ -21,3 +21,4 @@ public sealed class VoidTorchSystem : VisualizerSystem<VoidTorchComponent>
 //         lightBehaviour.StartLightBehaviour(state ? component.TurnOnLightBehaviour : component.TurnOffLightBehaviour);
     }
 }
+

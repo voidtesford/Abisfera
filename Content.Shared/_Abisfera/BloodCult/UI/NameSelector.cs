@@ -14,3 +14,4 @@ public sealed class NameSelectedMessage(string name)
 {
     public string Name { get; } = name;
 }
+

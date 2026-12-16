@@ -9,3 +9,4 @@ public sealed partial class KillTargetCultComponent : Component
     [DataField, ViewVariables(VVAccess.ReadWrite)]
     public EntityUid? Target;
 }
+

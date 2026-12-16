@@ -109,3 +109,4 @@ public sealed class CultRuneRendingSystem : EntitySystem
         Spawn(rune.Comp.NarsiePrototype, _transform.GetMapCoordinates(rune));
     }
 }
+

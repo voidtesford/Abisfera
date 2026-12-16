@@ -14,3 +14,4 @@ public sealed partial class BloodCultLeaderComponent : Component
     [DataField]
     public bool IconVisibleToGhost { get; set; } = true;
 }
+

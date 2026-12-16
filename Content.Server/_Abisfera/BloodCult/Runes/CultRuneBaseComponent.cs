@@ -49,3 +49,4 @@ public sealed class AfterRunePlaced(EntityUid user)
 {
     public EntityUid User = user;
 }
+

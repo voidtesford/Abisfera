@@ -97,3 +97,4 @@ public sealed class BloodSpearSystem : EntitySystem
         cultist.Comp.BloodSpear = null;
     }
 }
+

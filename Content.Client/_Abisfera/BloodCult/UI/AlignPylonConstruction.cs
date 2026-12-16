@@ -31,3 +31,4 @@ public sealed class AlignPylonConstruction : SnapgridCenter
         return entities.Any(_entityManager.HasComponent<PylonComponent>);
     }
 }
+

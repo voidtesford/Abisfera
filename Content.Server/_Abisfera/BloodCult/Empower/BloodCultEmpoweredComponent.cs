@@ -42,3 +42,4 @@ public sealed partial class BloodCultEmpoweredComponent : Component
     [ViewVariables(VVAccess.ReadOnly)]
     public TimeSpan TimeRemaining = TimeSpan.Zero;
 }
+

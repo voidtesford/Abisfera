@@ -75,3 +75,4 @@ public enum CultStage : byte
 }
 
 public sealed class BloodCultNarsieSummoned : EntityEventArgs;
+

@@ -1,4 +1,4 @@
-using Content.Server.Hands.Systems;
+﻿using Content.Server.Hands.Systems;
 using Content.Server.Popups;
 using Content.Shared._White.RadialSelector;
 using Content.Shared.UserInterface;
@@ -61,3 +61,4 @@ public sealed class TimedFactorySystem : EntitySystem
         _ui.CloseUi(args.Actor, RadialSelectorUiKey.Key);
     }
 }
+

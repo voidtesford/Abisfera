@@ -77,3 +77,4 @@ public sealed class ConstructSystem : EntitySystem
         QueueDel(uid);
     }
 }
+

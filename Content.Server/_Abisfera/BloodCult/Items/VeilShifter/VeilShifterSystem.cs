@@ -1,4 +1,4 @@
-using Content.Server.Popups;
+﻿using Content.Server.Popups;
 using Content.Shared.Coordinates.Helpers;
 using Content.Shared.Examine;
 using Content.Shared.Interaction.Events;
@@ -91,3 +91,4 @@ public sealed class VeilShifterSystem : EntitySystem
         return true;
     }
 }
+

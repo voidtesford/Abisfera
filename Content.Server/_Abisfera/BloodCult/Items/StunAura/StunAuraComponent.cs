@@ -12,3 +12,4 @@ public sealed partial class StunAuraComponent : BaseAuraComponent
     [DataField]
     public TimeSpan MuteDuration = TimeSpan.FromSeconds(12);
 }
+

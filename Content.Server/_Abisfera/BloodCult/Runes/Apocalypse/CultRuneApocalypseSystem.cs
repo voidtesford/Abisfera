@@ -73,3 +73,4 @@ public sealed class CultRuneApocalypseSystem : EntitySystem
             _gameTicker.StartGameRule(randomEvent);
     }
 }
+
