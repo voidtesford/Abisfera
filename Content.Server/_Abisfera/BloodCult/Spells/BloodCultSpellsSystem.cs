@@ -1,3 +1,4 @@
+using Content.Shared.Actions.Components;
 using Content.Server.Actions;
 using Content.Server.DoAfter;
 using Content.Server.Emp;
@@ -54,8 +55,8 @@ public sealed class BloodCultSpellsSystem : EntitySystem
 
     private void OnSpellStartup(Entity<BaseCultSpellComponent> action, ref ComponentStartup args)
     {
-        if (_actions.TryGetActionData(action, out var actionData, false) && actionData is { UseDelay: not null })
-            _actions.StartUseDelay(action);
+        if (TryComp<ActionComponent>(action.Owner, out var actionComp) && actionComp.UseDelay is not null)
+            _actions.StartUseDelay((action.Owner, actionComp));
     }
 
     private void OnCultTargetEvent(Entity<BaseCultSpellComponent> spell, ref EntityTargetActionEvent args)
@@ -69,7 +70,7 @@ public sealed class BloodCultSpellsSystem : EntitySystem
         if (spell.Comp.BypassProtection)
             return;
 
-        if (HasComp<MindShieldComponent>(args.Target) || HasComp<PsionicInsulationComponent>(args.Target))
+        if (HasComp<MindShieldComponent>(args.Target))
             args.Handled = true;
     }
 
@@ -83,14 +84,14 @@ public sealed class BloodCultSpellsSystem : EntitySystem
 
         var addVerb = new ExamineVerb
         {
-            Category = VerbCategory.BloodSpells,
+            Category = VerbCategory.Antag,
             Text = Loc.GetString("blood-cult-select-spells-verb"),
             Priority = 1,
             Act = () => SelectBloodSpells(cultist)
         };
         var removeVerb = new ExamineVerb
         {
-            Category = VerbCategory.BloodSpells,
+            Category = VerbCategory.Antag,
             Text = Loc.GetString("blood-cult-remove-spells-verb"),
             Priority = 0,
             Act = () => RemoveBloodSpells(cultist)
@@ -252,12 +253,8 @@ public sealed class BloodCultSpellsSystem : EntitySystem
 
     private SpriteSpecifier? GetActionIcon(EntityUid actionUid)
     {
-        if (TryComp(actionUid, out EntityTargetActionComponent? targetAction))
-            return targetAction.Icon;
-        if (TryComp(actionUid, out WorldTargetActionComponent? worldTargetAction))
-            return worldTargetAction.Icon;
-        if (TryComp(actionUid, out InstantActionComponent? instantActionComponent))
-            return instantActionComponent.Icon;
+        if (TryComp<ActionComponent>(actionUid, out var action))
+            return action.Icon;
 
         return null;
     }

@@ -1,3 +1,4 @@
+using Content.Shared.Bible.Components;
 using Content.Goobstation.Common.Religion;
 using Content.Server.Mind;
 using Content.Server.Popups;
@@ -67,7 +68,7 @@ public sealed class SoulShardSystem : EntitySystem
 
     private void OnInteractUsing(Entity<SoulShardComponent> shard, ref InteractUsingEvent args)
     {
-        if (shard.Comp.IsBlessed || !TryComp(args.Used, out BibleComponent? bible))
+        if (shard.Comp.IsBlessed || !TryComp<BibleComponent>(args.Used, out var bible))
             return;
 
         _popup.PopupEntity(Loc.GetString("bible-sizzle"), args.User, args.User);
@@ -82,7 +83,7 @@ public sealed class SoulShardSystem : EntitySystem
         if (!TryComp<MindContainerComponent>(shard, out var mindContainer) || !mindContainer.HasMind)
             return;
 
-        _roleSystem.MindTryRemoveRole<TraitorRoleComponent>(mindContainer.Mind.Value);
+        // Abisfera: MindRemoveRole traitor skipped
         UpdateGlowVisuals(shard, true);
     }
 

@@ -199,7 +199,7 @@ public sealed class BloodRitesSystem : EntitySystem
             if (toHeal > healingLeft)
                 toHeal = healingLeft;
 
-            _damageable.TryChangeDamage(target, new DamageSpecifier(damageType, -toHeal));
+            _damageable.TryChangeDamage((target.Owner, target.Comp), new DamageSpecifier(damageType, -toHeal));
 
             healingLeft -= toHeal;
             if (healingLeft == 0)
@@ -219,7 +219,7 @@ public sealed class BloodRitesSystem : EntitySystem
         if (target.Comp.BloodSolution is null)
             return false;
 
-        _bloodstream.FlushChemicals(target, "", 10);
+        _bloodstream.FlushChemicals((target.Owner, target.Comp), 10);
         var missingBlood = target.Comp.BloodSolution.Value.Comp.Solution.AvailableVolume;
         if (missingBlood == 0)
             return false;
@@ -234,8 +234,8 @@ public sealed class BloodRitesSystem : EntitySystem
             bloodCost = rites.Comp.StoredBlood;
         }
 
-        _bloodstream.TryModifyBleedAmount(target, -3);
-        _bloodstream.TryModifyBloodLevel(target, bloodCost / rites.Comp.BloodRegenerationRatio);
+        _bloodstream.TryModifyBleedAmount((target.Owner, target.Comp), -3f);
+        _bloodstream.TryModifyBloodLevel((target.Owner, target.Comp), bloodCost / rites.Comp.BloodRegenerationRatio);
 
         rites.Comp.StoredBlood -= bloodCost;
         return true;
