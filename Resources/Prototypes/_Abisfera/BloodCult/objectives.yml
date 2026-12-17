@@ -1,0 +1,21 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+- type: entity
+  abstract: true
+  parent: BaseObjective
+  id: BaseBloodCultObjective
+  components:
+  - type: Objective
+    difficulty: 1.5
+    issuer: objective-issuer-blood-cult
+
+- type: entity
+  parent: BaseBloodCultObjective
+  id: KillTargetCultObjective
+  components:
+  - type: Objective
+    icon:
+      sprite: _Abisfera/WhiteDream/BloodCult/cult_hud.rsi
+      state: cult_member
+  - type: KillTargetCult
+    title: objective-blood-cult-kill-target

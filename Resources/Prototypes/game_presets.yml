@@ -44,6 +44,7 @@
     - Xenoborgs
     - Thief
     - Heretic # Goob
+    - BloodCult # Abisfera
     - BlobGameMode # Goob
     - LoneAbductorSpawn # Goob
     - KesslerSyndromeScheduler
@@ -262,4 +263,20 @@
   - BasicStationEventScheduler
   - KesslerSyndromeScheduler
   - SpaceTrafficControlEventScheduler
+  - BasicRoundstartVariation
+
+
+# Abisfera Blood Cult focused preset (admin / testing)
+- type: gamePreset
+  id: BloodCultPreset
+  alias:
+  - bloodcult
+  - narsie
+  - cult
+  name: blood-cult-preset-title
+  description: blood-cult-preset-description
+  showInVote: false
+  rules:
+  - BloodCult
+  - BasicStationEventScheduler
   - BasicRoundstartVariation

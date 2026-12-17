@@ -5,12 +5,12 @@
   categories: [ HideSpawnMenu ]
   components:
   - type: Sprite
-    sprite: WhiteDream/BloodCult/actions.rsi
+    sprite: _Abisfera/WhiteDream/BloodCult/actions.rsi
     state: stun
   - type: InstantAction
     itemIconStyle: BigAction
     useDelay: 30
     icon:
-      sprite: WhiteDream/BloodCult/Entities/Items/Weapons/cult_spear.rsi
+      sprite: _Abisfera/WhiteDream/BloodCult/Entities/Items/Weapons/cult_spear.rsi
       state: icon
     event: !type:BloodSpearRecalledEvent

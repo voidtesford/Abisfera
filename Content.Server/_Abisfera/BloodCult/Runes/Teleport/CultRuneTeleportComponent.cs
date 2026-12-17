@@ -12,9 +12,9 @@ public sealed partial class CultRuneTeleportComponent : Component
     public string Name = "";
 
     [DataField]
-    public SoundPathSpecifier TeleportInSound = new("/Audio/WhiteDream/BloodCult/veilin.ogg");
+    public SoundPathSpecifier TeleportInSound = new("/Audio/_Abisfera/WhiteDream/BloodCult/veilin.ogg");
 
     [DataField]
-    public SoundPathSpecifier TeleportOutSound = new("/Audio/WhiteDream/BloodCult/veilout.ogg");
+    public SoundPathSpecifier TeleportOutSound = new("/Audio/_Abisfera/WhiteDream/BloodCult/veilout.ogg");
 }
 

@@ -1,0 +1,10 @@
+roles-antag-blood-cultist-name = Blood Cultist
+roles-antag-blood-cultist-objective = Serve Nar'Sie. Grow the cult, sacrifice the marked target, and tear the veil.
+role-subtype-blood-cultist = Blood Cultist
+objective-issuer-blood-cult = Geometer of Blood
+blood-cultists-list-start = The cultists were:
+blood-cult-role-greeting = The Geometer of Blood, Nar'Sie, has sent her followers to this station.
+blood-cult-role-briefing-short = Use the Eldritch language to speak telepathically with other cultists.
+blood-cult-preset-title = Blood Cult
+blood-cult-preset-description = Round focused on Nar'Sie blood cultists.
+objective-blood-cult-kill-target = Sacrifice the marked target for Nar'Sie.

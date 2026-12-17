@@ -6,6 +6,6 @@ namespace Content.Server._Abisfera.BloodCult.Runes.Summon;
 public sealed partial class CultRuneSummonComponent : Component
 {
     [DataField]
-    public SoundPathSpecifier TeleportSound = new("/Audio/WhiteDream/BloodCult/veilin.ogg");
+    public SoundPathSpecifier TeleportSound = new("/Audio/_Abisfera/WhiteDream/BloodCult/veilin.ogg");
 }
 

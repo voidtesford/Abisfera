@@ -1,0 +1,27 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+# Enables Blood Cult in admin force-start / presets / midround tools
+
+- type: entity
+  parent: BaseGameRule
+  id: BloodCult
+  components:
+  - type: BloodCultRule
+  - type: GameRule
+    minPlayers: 1
+  - type: AntagObjectives
+    objectives:
+    - KillTargetCultObjective
+  - type: AntagSelection
+    selectionTime: IntraPlayerSpawn
+    agentName: blood-cultists-list-start
+    definitions:
+    - prefRoles: [ BloodCultist ]
+      max: 5
+      playerRatio: 12
+      lateJoinAdditional: true
+      chaosScore: 250
+      startingGear: BloodCultistGear
+      components:
+      - type: BloodCultist
+      mindRoles:
+      - MindRoleBloodCultist

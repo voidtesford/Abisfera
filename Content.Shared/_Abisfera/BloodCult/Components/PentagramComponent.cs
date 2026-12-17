@@ -6,7 +6,7 @@ namespace Content.Shared._Abisfera.BloodCult.Components;
 [NetworkedComponent, RegisterComponent]
 public sealed partial class PentagramComponent : Component
 {
-    public ResPath RsiPath = new("/Textures/WhiteDream/BloodCult/Effects/pentagram.rsi");
+    public ResPath RsiPath = new("/Textures/_Abisfera/WhiteDream/BloodCult/Effects/pentagram.rsi");
 
     public readonly string[] States =
     [

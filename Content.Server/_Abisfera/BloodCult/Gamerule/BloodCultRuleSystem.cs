@@ -364,7 +364,12 @@ public sealed class BloodCultRuleSystem : GameRuleSystem<BloodCultRuleComponent>
         if (!_mind.TryGetMind(cultist, out var mindId, out var mind))
             return;
 
+        // Ensure cultist marker even if antag selection components were skipped (admin force).
+        EnsureComp<BloodCultistComponent>(cultist);
         EnsureComp<BloodCultSpellsHolderComponent>(cultist);
+
+        if (!_role.MindHasRole<BloodCultistRoleComponent>(mindId))
+            _role.MindAddRole(mindId, "MindRoleBloodCultist");
 
         _faction.RemoveFaction(cultist, rule.Comp.NanoTrasenFaction);
         _faction.AddFaction(cultist, rule.Comp.BloodCultFaction);

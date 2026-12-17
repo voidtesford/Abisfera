@@ -5,7 +5,7 @@
   categories: [ HideSpawnMenu ]
   components:
   - type: Sprite
-    sprite: WhiteDream/BloodCult/actions.rsi
+    sprite: _Abisfera/WhiteDream/BloodCult/actions.rsi
     state: stun
   - type: InstantAction
     itemIconStyle: BigAction
@@ -13,7 +13,7 @@
     useDelay: 3
     temporary: true
     icon:
-      sprite: WhiteDream/BloodCult/actions.rsi
+      sprite: _Abisfera/WhiteDream/BloodCult/actions.rsi
       state: stun
     event: !type:SummonEquipmentEvent
       prototypes:
@@ -28,7 +28,7 @@
   categories: [ HideSpawnMenu ]
   components:
   - type: Sprite
-    sprite: WhiteDream/BloodCult/actions.rsi
+    sprite: _Abisfera/WhiteDream/BloodCult/actions.rsi
     state: teleport
   - type: EntityTargetAction
     checkCanAccess: false
@@ -41,7 +41,7 @@
       components:
       - BloodCultist
     icon:
-      sprite: WhiteDream/BloodCult/actions.rsi
+      sprite: _Abisfera/WhiteDream/BloodCult/actions.rsi
       state: teleport
     event: !type:BloodCultTeleportEvent
       speech: "Sas'so c'arta forbici"
@@ -54,14 +54,14 @@
   categories: [ HideSpawnMenu ]
   components:
   - type: Sprite
-    sprite: WhiteDream/BloodCult/actions.rsi
+    sprite: _Abisfera/WhiteDream/BloodCult/actions.rsi
     state: create_emp
   - type: InstantAction
     itemIconStyle: BigAction
     charges: 1
     temporary: true
     icon:
-      sprite: WhiteDream/BloodCult/actions.rsi
+      sprite: _Abisfera/WhiteDream/BloodCult/actions.rsi
       state: create_emp
     event: !type:BloodCultEmpEvent
       speech: "Ta'gh fara'qha fel d'amar det!"
@@ -74,7 +74,7 @@
   categories: [ HideSpawnMenu ]
   components:
   - type: Sprite
-    sprite: WhiteDream/BloodCult/actions.rsi
+    sprite: _Abisfera/WhiteDream/BloodCult/actions.rsi
     state: shackles
   - type: InstantAction
     itemIconStyle: BigAction
@@ -82,7 +82,7 @@
     useDelay: 3
     temporary: true
     icon:
-      sprite: WhiteDream/BloodCult/actions.rsi
+      sprite: _Abisfera/WhiteDream/BloodCult/actions.rsi
       state: shackles
     event: !type:SummonEquipmentEvent
       prototypes:
@@ -97,7 +97,7 @@
   categories: [ HideSpawnMenu ]
   components:
   - type: Sprite
-    sprite: WhiteDream/BloodCult/actions.rsi
+    sprite: _Abisfera/WhiteDream/BloodCult/actions.rsi
     state: transmute
   - type: EntityTargetAction
     checkCanAccess: false
@@ -111,7 +111,7 @@
       components:
       - TwistedConstructionTarget
     icon:
-      sprite: WhiteDream/BloodCult/actions.rsi
+      sprite: _Abisfera/WhiteDream/BloodCult/actions.rsi
       state: transmute
     event: !type:BloodCultTwistedConstructionEvent
       speech: "Ethra p'ni dedol!"
@@ -124,14 +124,14 @@
   categories: [ HideSpawnMenu ]
   components:
   - type: Sprite
-    sprite: WhiteDream/BloodCult/actions.rsi
+    sprite: _Abisfera/WhiteDream/BloodCult/actions.rsi
     state: summon_combat_equipment
   - type: InstantAction
     itemIconStyle: BigAction
     charges: 1
     temporary: true
     icon:
-      sprite: WhiteDream/BloodCult/actions.rsi
+      sprite: _Abisfera/WhiteDream/BloodCult/actions.rsi
       state: summon_combat_equipment
     event: !type:SummonEquipmentEvent
       speech: "Wur d'dai leev'mai k'sagan!"
@@ -148,14 +148,14 @@
   categories: [ HideSpawnMenu ]
   components:
   - type: Sprite
-    sprite: WhiteDream/BloodCult/actions.rsi
+    sprite: _Abisfera/WhiteDream/BloodCult/actions.rsi
     state: summon_dagger
   - type: InstantAction
     itemIconStyle: BigAction
     charges: 1
     temporary: true
     icon:
-      sprite: WhiteDream/BloodCult/actions.rsi
+      sprite: _Abisfera/WhiteDream/BloodCult/actions.rsi
       state: summon_dagger
     event: !type:SummonEquipmentEvent
       speech: "Wur d'dai leev'mai k'sagan!"
@@ -170,7 +170,7 @@
   categories: [ HideSpawnMenu ]
   components:
   - type: Sprite
-    sprite: WhiteDream/BloodCult/actions.rsi
+    sprite: _Abisfera/WhiteDream/BloodCult/actions.rsi
     state: blood_rites
   - type: InstantAction
     itemIconStyle: BigAction
@@ -178,7 +178,7 @@
     useDelay: 3
     temporary: true
     icon:
-      sprite: WhiteDream/BloodCult/actions.rsi
+      sprite: _Abisfera/WhiteDream/BloodCult/actions.rsi
       state: blood_rites
     event: !type:SummonEquipmentEvent
       speech: "Fel'th Dol Ab'orod!"
@@ -194,7 +194,7 @@
   categories: [ HideSpawnMenu ]
   components:
   - type: Sprite
-    sprite: WhiteDream/BloodCult/actions.rsi
+    sprite: _Abisfera/WhiteDream/BloodCult/actions.rsi
     state: create_cult_floor
   - type: WorldTargetAction
     useDelay: 10
@@ -202,12 +202,12 @@
     itemIconStyle: BigAction
     checkCanAccess: false
     icon:
-      sprite: WhiteDream/BloodCult/actions.rsi
+      sprite: _Abisfera/WhiteDream/BloodCult/actions.rsi
       state: create_cult_floor
     event: !type:PlaceTileEntityEvent
       tileId: CultFloor
       audio:  !type:SoundPathSpecifier
-        path: /Audio/WhiteDream/BloodCult/curse.ogg
+        path: /Audio/_Abisfera/WhiteDream/BloodCult/curse.ogg
   - type: BaseCultSpell
 
 - type: entity
@@ -217,7 +217,7 @@
   categories: [ HideSpawnMenu ]
   components:
   - type: Sprite
-    sprite: WhiteDream/BloodCult/actions.rsi
+    sprite: _Abisfera/WhiteDream/BloodCult/actions.rsi
     state: lesser_construct
   - type: WorldTargetAction
     useDelay: 20
@@ -225,12 +225,12 @@
     itemIconStyle: BigAction
     checkCanAccess: false
     icon:
-      sprite: WhiteDream/BloodCult/actions.rsi
+      sprite: _Abisfera/WhiteDream/BloodCult/actions.rsi
       state: lesser_construct
     event: !type:PlaceTileEntityEvent
       entity: WallCult
       audio:  !type:SoundPathSpecifier
-        path: /Audio/WhiteDream/BloodCult/curse.ogg
+        path: /Audio/_Abisfera/WhiteDream/BloodCult/curse.ogg
   - type: BaseCultSpell
 
 - type: entity
@@ -240,7 +240,7 @@
   categories: [ HideSpawnMenu ]
   components:
   - type: Sprite
-    sprite: WhiteDream/BloodCult/actions.rsi
+    sprite: _Abisfera/WhiteDream/BloodCult/actions.rsi
     state: lesser_construct
   - type: WorldTargetAction
     useDelay: 30
@@ -248,12 +248,12 @@
     itemIconStyle: BigAction
     checkCanAccess: false
     icon:
-      sprite: WhiteDream/BloodCult/actions.rsi
+      sprite: _Abisfera/WhiteDream/BloodCult/actions.rsi
       state: lesser_construct
     event: !type:PlaceTileEntityEvent
       entity: CultDoor
       audio:  !type:SoundPathSpecifier
-        path: /Audio/WhiteDream/BloodCult/curse.ogg
+        path: /Audio/_Abisfera/WhiteDream/BloodCult/curse.ogg
   - type: BaseCultSpell
 
 - type: entity
@@ -263,7 +263,7 @@
   categories: [ HideSpawnMenu ]
   components:
   - type: Sprite
-    sprite: WhiteDream/BloodCult/actions.rsi
+    sprite: _Abisfera/WhiteDream/BloodCult/actions.rsi
     state: create_soul_stone
   - type: WorldTargetAction
     useDelay: 30
@@ -271,12 +271,12 @@
     itemIconStyle: BigAction
     checkCanAccess: false
     icon:
-      sprite: WhiteDream/BloodCult/actions.rsi
+      sprite: _Abisfera/WhiteDream/BloodCult/actions.rsi
       state: create_soul_stone
     event: !type:PlaceTileEntityEvent
       entity: SoulShardGhost
       audio:  !type:SoundPathSpecifier
-        path: /Audio/WhiteDream/BloodCult/curse.ogg
+        path: /Audio/_Abisfera/WhiteDream/BloodCult/curse.ogg
   - type: BaseCultSpell
 
 - type: entity
@@ -286,7 +286,7 @@
   categories: [ HideSpawnMenu ]
   components:
   - type: Sprite
-    sprite: WhiteDream/BloodCult/actions.rsi
+    sprite: _Abisfera/WhiteDream/BloodCult/actions.rsi
     state: create_soul_stone
   - type: WorldTargetAction
     useDelay: 30
@@ -294,12 +294,12 @@
     itemIconStyle: BigAction
     checkCanAccess: false
     icon:
-      sprite: WhiteDream/BloodCult/actions.rsi
+      sprite: _Abisfera/WhiteDream/BloodCult/actions.rsi
       state: create_soul_stone
     event: !type:PlaceTileEntityEvent
       entity: SoulShardHolyGhost
       audio:  !type:SoundPathSpecifier
-        path: /Audio/WhiteDream/BloodCult/curse.ogg
+        path: /Audio/_Abisfera/WhiteDream/BloodCult/curse.ogg
   - type: BaseCultSpell
 
 - type: entity
@@ -309,7 +309,7 @@
   categories: [ HideSpawnMenu ]
   components:
   - type: Sprite
-    sprite: WhiteDream/BloodCult/actions.rsi
+    sprite: _Abisfera/WhiteDream/BloodCult/actions.rsi
     state: summon_force_wall
   - type: InstantAction
     useDelay: 40
@@ -317,7 +317,7 @@
     sound: !type:SoundPathSpecifier
       path: /Audio/Magic/forcewall.ogg
     icon:
-      sprite: WhiteDream/BloodCult/actions.rsi
+      sprite: _Abisfera/WhiteDream/BloodCult/actions.rsi
       state: summon_force_wall
     event: !type:InstantSpawnSpellEvent
       prototype: WallForceCult
@@ -331,13 +331,13 @@
   categories: [ HideSpawnMenu ]
   components:
   - type: Sprite
-    sprite: WhiteDream/BloodCult/actions.rsi
+    sprite: _Abisfera/WhiteDream/BloodCult/actions.rsi
     state: phase_shift
   - type: InstantAction
     itemIconStyle: BigAction
     useDelay: 30
     icon:
-      sprite: WhiteDream/BloodCult/actions.rsi
+      sprite: _Abisfera/WhiteDream/BloodCult/actions.rsi
       state: phase_shift
     event: !type:PhaseShiftEvent
   - type: BaseCultSpell
@@ -355,9 +355,9 @@
     raiseOnUser: true
     range: 15
     sound: !type:SoundPathSpecifier
-      path: /Audio/WhiteDream/BloodCult/resonator_blast.ogg
+      path: /Audio/_Abisfera/WhiteDream/BloodCult/resonator_blast.ogg
     icon:
-      sprite: WhiteDream/BloodCult/actions.rsi
+      sprite: _Abisfera/WhiteDream/BloodCult/actions.rsi
       state: gauntlet_echo
     event: !type:ProjectileSpellEvent
       prototype: ProjectileGauntlet
