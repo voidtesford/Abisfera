@@ -22,6 +22,9 @@
     soundHit:
       path: /Audio/Weapons/bladeslice.ogg
   - type: DamageOtherOnHit
+    damage:
+      types:
+        Slash: 12
     staminaCost: 8
   - type: EmbeddableProjectile
   - type: ThrowingAngle

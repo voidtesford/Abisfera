@@ -1,6 +1,7 @@
 ﻿using System.Linq;
 using Content.Server.Roles.Jobs;
 using Content.Server._Abisfera.BloodCult.Gamerule;
+using Content.Shared.Mind;
 using Content.Shared.Mobs.Components;
 using Content.Shared.Mobs.Systems;
 using Content.Shared.Objectives.Components;
@@ -13,6 +14,7 @@ public sealed class KillTargetCultSystem : EntitySystem
     [Dependency] private readonly JobSystem _job = default!;
     [Dependency] private readonly MetaDataSystem _metaData = default!;
     [Dependency] private readonly MobStateSystem _mobState = default!;
+    [Dependency] private readonly SharedMindSystem _mind = default!;
 
     public override void Initialize()
     {
@@ -58,8 +60,10 @@ public sealed class KillTargetCultSystem : EntitySystem
     private string GetTitle(EntityUid target, string title)
     {
         var targetName = MetaData(target).EntityName;
-        var jobName = _job.MindTryGetJobName(target);
+        var jobName = Loc.GetString("generic-unknown-title");
+        if (_mind.TryGetMind(target, out var mindId, out _))
+            jobName = _job.MindTryGetJobName(mindId);
+
         return Loc.GetString(title, ("targetName", targetName), ("job", jobName));
     }
 }
-

@@ -1,4 +1,4 @@
-﻿- type: factionIcon
+- type: factionIcon
   id: BloodCultMember
   priority: 11
   locationPreference: left
@@ -9,7 +9,7 @@
       - BloodCultist
       - BloodCultLeader
   icon:
-    sprite: /Textures/WhiteDream/BloodCult/cult_hud.rsi
+    sprite: /Textures/_Abisfera/WhiteDream/BloodCult/cult_hud.rsi
     state: cult_member
 
 - type: factionIcon
@@ -23,5 +23,5 @@
       - BloodCultist
       - BloodCultLeader
   icon:
-    sprite: /Textures/WhiteDream/BloodCult/cult_hud.rsi
+    sprite: /Textures/_Abisfera/WhiteDream/BloodCult/cult_hud.rsi
     state: cult_leader
