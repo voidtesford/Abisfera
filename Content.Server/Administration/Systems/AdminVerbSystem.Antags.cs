@@ -2,6 +2,7 @@
 
 using Content.Server._Goobstation.Wizard.Components;
 using Content.Server._DV.CosmicCult.Components; // DeltaV
+using Content.Server._Abisfera.BloodCult.Gamerule; // Abisfera
 using Content.Server.Antag;
 using Content.Server.GameTicking;
 using Content.Server.GameTicking.Rules.Components;
@@ -263,6 +264,22 @@ public sealed partial class AdminVerbSystem
             Message = string.Join(": ", cosmicCultName, Loc.GetString("admin-verb-make-cosmiccultist")),
         };
         args.Verbs.Add(cosmiccult);
+
+        // Abisfera - Blood Cult (Nar'Sie)
+        var bloodCultName = Loc.GetString("admin-verb-text-make-blood-cultist");
+        Verb bloodCult = new()
+        {
+            Text = bloodCultName,
+            Category = VerbCategory.Antag,
+            Icon = new SpriteSpecifier.Rsi(new ResPath("/Textures/_Abisfera/WhiteDream/BloodCult/cult_hud.rsi"), "cult_member"),
+            Act = () =>
+            {
+                _antag.ForceMakeAntag<BloodCultRuleComponent>(targetPlayer, "BloodCult");
+            },
+            Impact = LogImpact.High,
+            Message = string.Join(": ", bloodCultName, Loc.GetString("admin-verb-make-blood-cultist")),
+        };
+        args.Verbs.Add(bloodCult);
         // End DeltaV Additions
     }
 }
