@@ -28,6 +28,14 @@
   - type: Item
     size: Small
   - type: CultItem
+  - type: CultMetalRadial
+    entries:
+    - prototype: CultDoor
+    - prototype: CultGirder
+    - prototype: CultPylon
+    - prototype: CultFactoryAltar
+    - prototype: CultFactoryForge
+    - prototype: CultFactoryArchives
   - type: UserInterface
     interfaces:
       enum.RadialSelectorUiKey.Key:

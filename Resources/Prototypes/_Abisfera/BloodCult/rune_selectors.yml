@@ -1,0 +1,50 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+- type: runeSelector
+  id: Offering
+  prototype: CultRuneOffering
+  drawTime: 4
+
+- type: runeSelector
+  id: Teleport
+  prototype: CultRuneTeleport
+  drawTime: 4
+
+- type: runeSelector
+  id: Empower
+  prototype: CultRuneEmpower
+  drawTime: 4
+
+- type: runeSelector
+  id: Revive
+  prototype: CultRuneRevive
+  drawTime: 4
+
+- type: runeSelector
+  id: Barrier
+  prototype: CultRuneBarrier
+  drawTime: 4
+
+- type: runeSelector
+  id: Summoning
+  prototype: CultRuneSummoning
+  drawTime: 5
+
+- type: runeSelector
+  id: BloodBoil
+  prototype: CultRuneBloodBoil
+  drawTime: 5
+
+- type: runeSelector
+  id: Rending
+  prototype: CultRuneDimensionalRending
+  drawTime: 45
+  requireTargetDead: true
+  requiredTotalCultists: 1
+
+- type: runeSelector
+  id: Apocalypse
+  prototype: CultRuneApocalypse
+  drawTime: 45
+  requireTargetDead: true
+  requiredTotalCultists: 1

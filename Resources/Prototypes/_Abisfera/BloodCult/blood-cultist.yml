@@ -16,5 +16,5 @@
   id: BloodCultistGear
   storage:
     back:
-    - RitualDagger
+    - RitualDaggerCult
     - RunedMetal20

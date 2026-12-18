@@ -31,6 +31,7 @@ using Content.Shared._Abisfera.BloodCult.BloodCultist;
 using Content.Shared._Abisfera.BloodCult.Items;
 using Robust.Server.Containers;
 using Robust.Server.GameObjects;
+using Robust.Shared.Audio;
 using Robust.Shared.Player;
 using Robust.Shared.Random;
 using Robust.Shared.Utility;
@@ -359,6 +360,9 @@ public sealed class BloodCultRuleSystem : GameRuleSystem<BloodCultRuleComponent>
         }
     }
 
+    private static readonly SoundPathSpecifier BriefingSound =
+        new("/Audio/_Abisfera/WhiteDream/BloodCult/blood_cult_greeting.ogg");
+
     private void MakeCultist(EntityUid cultist, Entity<BloodCultRuleComponent> rule)
     {
         if (!_mind.TryGetMind(cultist, out var mindId, out var mind))
@@ -375,6 +379,11 @@ public sealed class BloodCultRuleSystem : GameRuleSystem<BloodCultRuleComponent>
         _faction.AddFaction(cultist, rule.Comp.BloodCultFaction);
 
         _mind.TryAddObjective(mindId, mind, "KillTargetCultObjective");
+
+        // Chat briefing + greeting sound (same path as heretic/wizard antags).
+        var briefing = Loc.GetString("blood-cult-role-greeting") + "\n" +
+                       Loc.GetString("blood-cult-role-briefing-short");
+        _antagSelection.SendBriefing(cultist, briefing, Color.FromHex("#C41E3A"), BriefingSound);
     }
 
     private void GetRandomRunePlacements(BloodCultRuleComponent component)

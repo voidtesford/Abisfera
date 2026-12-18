@@ -9,7 +9,7 @@
       - !type:SnapToGrid
         southRotation: true
       steps:
-      - material: RunedMetalSheets
+      - material: RunedMetal
         amount: 4
         doAfter: 3
   - node: pylon
@@ -26,7 +26,7 @@
       - !type:SnapToGrid
         southRotation: true
       steps:
-      - material: RunedMetalSheets
+      - material: RunedMetal
         amount: 3
         doAfter: 3
   - node: altar
@@ -43,7 +43,7 @@
       - !type:SnapToGrid
         southRotation: true
       steps:
-      - material: RunedMetalSheets
+      - material: RunedMetal
         amount: 3
         doAfter: 3
   - node: forge
@@ -60,7 +60,7 @@
       - !type:SnapToGrid
         southRotation: true
       steps:
-      - material: RunedMetalSheets
+      - material: RunedMetal
         amount: 3
         doAfter: 3
   - node: archives
@@ -77,7 +77,7 @@
       - !type:SnapToGrid
         southRotation: true
       steps:
-      - material: RunedMetalSheets
+      - material: RunedMetal
         amount: 1
         doAfter: 3
   - node: door
@@ -94,7 +94,7 @@
       - !type:SnapToGrid
         southRotation: true
       steps:
-      - material: RunedMetalSheets
+      - material: RunedMetal
         amount: 1
         doAfter: 3
   - node: girder
@@ -107,7 +107,7 @@
       conditions:
       - !type:EntityAnchored { }
       steps:
-      - material: RunedMetalSheets
+      - material: RunedMetal
         amount: 1
         doAfter: 2
   - node: wall

@@ -160,7 +160,7 @@
     event: !type:SummonEquipmentEvent
       speech: "Wur d'dai leev'mai k'sagan!"
       prototypes:
-        hand: RitualDagger
+        hand: RitualDaggerCult
   - type: BaseCultSpell
 
 - type: entity
