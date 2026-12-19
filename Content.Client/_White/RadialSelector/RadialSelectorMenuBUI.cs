@@ -9,7 +9,7 @@ using Robust.Client.Input;
 namespace Content.Client._White.RadialSelector;
 
 [UsedImplicitly]
-public sealed class RadialSelectorMenuBUI : BasedRadialSelectorMenuBUI
+public sealed class RadialSelectorMenuBUI : RadialSelectorMenuBUIBase
 {
     [Dependency] private readonly IClyde _displayManager = default!;
     [Dependency] private readonly IInputManager _inputManager = default!;
@@ -39,25 +39,29 @@ public sealed class RadialSelectorMenuBUI : BasedRadialSelectorMenuBUI
             _menu.OpenCenteredAt(_inputManager.MouseScreenPosition.Position / _displayManager.ScreenSize);
     }
 
+    private static readonly List<RadialSelectorEntry> FallbackEntries = new()
+    {
+        new() { Prototype = "CultDoor" },
+        new() { Prototype = "CultGirder" },
+        new() { Prototype = "CultPylon" },
+        new() { Prototype = "CultFactoryAltar" },
+        new() { Prototype = "CultFactoryForge" },
+        new() { Prototype = "CultFactoryArchives" },
+    };
+
     protected override void UpdateState(BoundUserInterfaceState state)
     {
         base.UpdateState(state);
 
-        if (state is not RadialSelectorState radialSelectorState)
-            return;
+        var entries = FallbackEntries;
+        if (state is RadialSelectorState radialSelectorState && radialSelectorState.Entries.Count > 0)
+            entries = radialSelectorState.Entries;
 
         ClearExistingContainers(_menu);
-        CreateMenu(radialSelectorState.Entries, _menu);
-        _openCentered = radialSelectorState.OpenCentered;
+        CreateMenu(entries, _menu);
 
-        // Ensure menu is visible even if state arrived after Open()
         if (!_menu.IsOpen)
-        {
-            if (_openCentered)
-                _menu.OpenCentered();
-            else
-                _menu.OpenCenteredAt(_inputManager.MouseScreenPosition.Position / _displayManager.ScreenSize);
-        }
+            _menu.OpenCenteredAt(_inputManager.MouseScreenPosition.Position / _displayManager.ScreenSize);
     }
 
     protected override void Dispose(bool disposing)

@@ -35,17 +35,6 @@ public sealed partial class DamageableSystem
     private readonly HashSet<EntityUid> _complexDamageInProgress = [];
 
     /// <summary>
-    /// These damages are always ensured to override targetting and be dealt to the vital body parts.
-    /// Todo: This should not be here!
-    /// </summary>
-    private static readonly ProtoId<DamageGroupPrototype>[] VitalOnlyDamageTypes = [
-        "Airloss",
-        "Toxin",
-        "Genetic",
-        "Metaphysical"
-    ];
-
-    /// <summary>
     /// Get only the primitive flags (powers of 2) - these are the actual individual body parts
     /// </summary>
     private static readonly TargetBodyPart[] PrimitiveTargetBodyParts = Enum.GetValues<TargetBodyPart>()
@@ -397,59 +386,19 @@ public sealed partial class DamageableSystem
         bool canMiss = true
     )
     {
-        var vitalDamage = new DamageSpecifier(damage.ArmorPenetration, damage.PartDamageVariation, damage.WoundSeverityMultipliers);
-        var regularDamage = new DamageSpecifier(damage.ArmorPenetration, damage.PartDamageVariation, damage.WoundSeverityMultipliers);
-
-        // separate the vital damage so we have
-        // vitalDamage for damage that must be applied to vital body parts (TargetBodyPart.Vital) &
-        // regularDamage for damage that can be regularly applied to the target part
-        foreach (var (type, value) in damage.DamageDict)
-        {
-            var isVital = false;
-            foreach (var group in VitalOnlyDamageTypes)
-            {
-                if (!_prototypeManager.Index(group).DamageTypes.Contains(type))
-                    continue;
-
-                isVital = true;
-                break;
-            }
-
-            if (isVital)
-                vitalDamage.DamageDict[type] = value;
-            else
-                regularDamage.DamageDict[type] = value;
-        }
-
         var nested = !_complexDamageInProgress.Add(body);
-        DamageSpecifier? appliedRegularDamage;
-        DamageSpecifier? appliedVitalDamage;
+        DamageSpecifier? applied;
         try
         {
-            appliedRegularDamage = regularDamage.Empty
+            applied = damage.Empty
                 ? null
                 : ApplyDamageToBodyParts(
                     body,
-                    regularDamage,
+                    damage,
                     origin,
                     ignoreResistances,
                     interruptsDoAfters,
                     targetPart,
-                    partMultiplier,
-                    ignoreBlockers,
-                    splitDamage,
-                    canMiss
-                );
-
-            appliedVitalDamage = vitalDamage.Empty
-                ? null
-                : ApplyDamageToBodyParts(
-                    body,
-                    vitalDamage,
-                    origin,
-                    ignoreResistances,
-                    interruptsDoAfters,
-                    TargetBodyPart.Vital,
                     partMultiplier,
                     ignoreBlockers,
                     splitDamage,
@@ -463,11 +412,8 @@ public sealed partial class DamageableSystem
         }
 
         var totalDamage = new DamageSpecifier();
-
-        if (appliedRegularDamage is not null)
-            totalDamage += appliedRegularDamage;
-        if (appliedVitalDamage is not null)
-            totalDamage += appliedVitalDamage;
+        if (applied is not null)
+            totalDamage += applied;
 
         if (!_damageableQuery.TryComp(body, out var damageableComp))
         {

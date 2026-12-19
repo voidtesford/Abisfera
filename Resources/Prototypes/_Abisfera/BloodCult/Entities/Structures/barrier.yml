@@ -51,7 +51,15 @@
   components:
   - type: Sprite
     sprite: _Abisfera/WhiteDream/BloodCult/Entities/Structures/cult_shield.rsi
-    state: icon
+    layers:
+    - state: icon
+      map: [ "base" ]
   - type: Icon
     sprite: _Abisfera/WhiteDream/BloodCult/Entities/Structures/cult_shield.rsi
     state: icon
+  - type: GenericVisualizer
+    visuals:
+      enum.SpawnAnimationVisuals.Spawned:
+        base:
+          True: { state: icon }
+          False: { state: icon }

@@ -59,9 +59,9 @@
   description: Will shackles the target with shadow shackles on hit.
   components:
   - type: Sprite
-    sprite: _Abisfera/WhiteDream/BloodCult/Entities/Items/shadow_shaСЃkles.rsi
+    sprite: _Abisfera/WhiteDream/BloodCult/Entities/Items/shadow_shackles.rsi
     state: icon
   - type: Item
-    sprite: _Abisfera/WhiteDream/BloodCult/Entities/Items/shadow_shaСЃkles.rsi
+    sprite: _Abisfera/WhiteDream/BloodCult/Entities/Items/shadow_shackles.rsi
   - type: ShadowShacklesAura
     speech: In'totum Lig'abis!

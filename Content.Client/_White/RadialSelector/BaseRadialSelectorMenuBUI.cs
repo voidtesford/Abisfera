@@ -15,7 +15,7 @@ using Robust.Shared.Prototypes;
 
 namespace Content.Client._White.RadialSelector;
 
-public class BasedRadialSelectorMenuBUI : BoundUserInterface
+public class RadialSelectorMenuBUIBase : BoundUserInterface
 {
     [Dependency] protected readonly IPrototypeManager ProtoManager = default!;
     [Dependency] protected readonly IResourceCache Resources = default!;
@@ -28,7 +28,7 @@ public class BasedRadialSelectorMenuBUI : BoundUserInterface
 
     private readonly Vector2 ItemSize = Vector2.One * 64;
 
-    public BasedRadialSelectorMenuBUI(EntityUid owner, Enum uiKey) : base(owner, uiKey)
+    public RadialSelectorMenuBUIBase(EntityUid owner, Enum uiKey) : base(owner, uiKey)
     {
         _constructionSystem = EntMan.System<ConstructionSystem>();
         _spriteSystem = EntMan.System<SpriteSystem>();

@@ -206,7 +206,8 @@ public abstract partial class SharedPuddleSystem : EntitySystem
             // Kinda EH
             // Could potentially do alpha per-solution but future problem.
 
-            color = solution.GetPuddleColorWithout(_prototypeManager, _standoutReagents); // Goob
+            color = solution.GetColorWithout(_prototypeManager, _standoutReagents);
+            color = color.WithAlpha(0.7f);
 
             foreach (var standout in _standoutReagents)
             {
@@ -215,9 +216,8 @@ public abstract partial class SharedPuddleSystem : EntitySystem
                     continue;
 
                 var interpolateValue = quantity.Float() / solution.Volume.Float();
-                var standoutReagent = _prototypeManager.Index<ReagentPrototype>(standout); // Goob
                 color = Color.InterpolateBetween(color,
-                    standoutReagent.PuddleColor ?? standoutReagent.SubstanceColor, // Goob
+                    _prototypeManager.Index<ReagentPrototype>(standout).SubstanceColor,
                     interpolateValue);
             }
 

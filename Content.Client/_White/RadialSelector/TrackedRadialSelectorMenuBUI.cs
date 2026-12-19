@@ -7,7 +7,7 @@ using JetBrains.Annotations;
 namespace Content.Client._White.RadialSelector;
 
 [UsedImplicitly]
-public sealed class TrackedRadialSelectorMenuBUI : BasedRadialSelectorMenuBUI
+public sealed class TrackedRadialSelectorMenuBUI : RadialSelectorMenuBUIBase
 {
     public TrackedRadialSelectorMenuBUI(EntityUid owner, Enum uiKey) : base(owner, uiKey) { }
 

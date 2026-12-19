@@ -1152,7 +1152,7 @@ public partial class SharedBodySystem
 
     public TargetBodyPart GetRandomBodyPart(EntityUid target)
     {
-        var children = GetVitalBodyChildren(target).ToList(); // Goobstation
+        var children = GetBodyChildren(target).ToList();
         if (children.Count == 0)
             return TargetBodyPart.Chest;
 
