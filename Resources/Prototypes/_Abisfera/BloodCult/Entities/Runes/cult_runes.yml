@@ -27,7 +27,7 @@
 - type: entity
   parent: CultRuneBase
   id: CultRuneOffering
-  name: rune of offering
+  name: ent-CultRuneOffering
   description: Offers a noncultist above it to Nar'Sie, either converting them or sacrificing them. One cultists required for dead sacrifice, two for conversion and three for living sacrifices and sacrifice targets.
   components:
   - type: Sprite
@@ -39,7 +39,7 @@
 - type: entity
   parent: CultRuneBase
   id: CultRuneEmpower
-  name: rune of empower
+  name: ent-CultRuneEmpower
   description: Allows cultists to prepare greater amounts of blood magic at far less of a cost.
   components:
   - type: Sprite
@@ -51,7 +51,7 @@
 - type: entity
   parent: CultRuneBase
   id: CultRuneTeleport
-  name: rune of teleportation
+  name: ent-CultRuneTeleport
   description: Warps everything above it to another chosen teleport rune
   components:
   - type: Sprite
@@ -69,7 +69,7 @@
 - type: entity
   parent: CultRuneBase
   id: CultRuneRevive
-  name: rune of rejuvenation
+  name: ent-CultRuneRevive
   description: Requires a dead, mindless, or inactive cultist placed upon the rune. Provided there have been sufficient sacrifices, they will be given a new life.
   components:
   - type: Sprite
@@ -81,7 +81,7 @@
 - type: entity
   parent: CultRuneBase
   id: CultRuneBarrier
-  name: rune of barrier
+  name: ent-CultRuneBarrier
   description: When invoked, makes a temporary invisible wall to block passage.
   components:
   - type: Sprite
@@ -97,7 +97,7 @@
 - type: entity
   parent: CultRuneBase
   id: CultRuneSummoning
-  name: rune of summoning
+  name: ent-CultRuneSummoning
   description: Summons a single cultist to the rune. Requires 2 invokers.
   components:
   - type: Sprite
@@ -114,7 +114,7 @@
 - type: entity
   parent: CultRuneBase
   id: CultRuneBloodBoil
-  name: rune of boiling blood
+  name: ent-CultRuneBloodBoil
   description: Boils the blood of non-believers who can see the rune, rapidly dealing extreme amounts of damage. Requires 3 invokers.
   components:
   - type: Sprite
@@ -130,7 +130,7 @@
 - type: entity
   parent: CultRuneBase
   id: CultRuneApocalypse
-  name: rune of apocalypse
+  name: ent-CultRuneApocalypse
   description: Harbinger of the end times. Grows in strength with the cult's desperation - but at the risk of... side effects. Requires 3 invokers.
   components:
   - type: Sprite
@@ -156,7 +156,7 @@
 - type: entity
   parent: CultRuneBase
   id: CultRuneDimensionalRending
-  name: rune of dimensional rending
+  name: ent-CultRuneDimensionalRending
   description: Tears apart dimensional barriers, calling forth the Geometer. Requires 10 invokers
   components:
   - type: Sprite

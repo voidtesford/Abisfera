@@ -1,4 +1,4 @@
-﻿using System.Diagnostics.CodeAnalysis;
+using System.Diagnostics.CodeAnalysis;
 using System.Linq;
 using Content.Server.Actions;
 using Content.Server.Antag;
@@ -377,8 +377,6 @@ public sealed class BloodCultRuleSystem : GameRuleSystem<BloodCultRuleComponent>
 
         _faction.RemoveFaction(cultist, rule.Comp.NanoTrasenFaction);
         _faction.AddFaction(cultist, rule.Comp.BloodCultFaction);
-
-        _mind.TryAddObjective(mindId, mind, "KillTargetCultObjective");
 
         // Chat briefing + greeting sound (same path as heretic/wizard antags).
         var briefing = Loc.GetString("blood-cult-role-greeting") + "\n" +

@@ -1,8 +1,8 @@
 ﻿- type: entity
   id: CultDoor
   parent: BaseMaterialDoor
-  name: runed door
-  description: It opens, it closes, and maybe crushes you. This one has a strange glowing rune on it.
+  name: ent-CultDoor
+  description: ent-CultDoor.desc
   placement:
     mode: SnapgridCenter
   components:

@@ -59,8 +59,8 @@
 - type: entity
   id: CultFactoryAltar
   parent: CultFactoryBase
-  name: altar
-  description: A bloodstained altar dedicated to Nar'Sie.
+  name: ent-CultFactoryAltar
+  description: ent-CultFactoryAltar.desc
   components:
   - type: Sprite
     sprite: _Abisfera/WhiteDream/BloodCult/Entities/Structures/altar.rsi
@@ -75,8 +75,8 @@
 - type: entity
   id: CultFactoryForge
   parent: CultFactoryBase
-  name: daemon forge
-  description: A forge used in crafting the unholy weapons used by the armies of Nar'Sie.
+  name: ent-CultFactoryForge
+  description: ent-CultFactoryForge.desc
   components:
   - type: Sprite
     sprite: _Abisfera/WhiteDream/BloodCult/Entities/Structures/forge.rsi
@@ -93,8 +93,8 @@
 - type: entity
   id: CultFactoryArchives
   parent: CultFactoryBase
-  name: archives
-  description: A desk covered in arcane manuscripts and tomes in unknown languages. Looking at the text makes your skin crawl.
+  name: ent-CultFactoryArchives
+  description: ent-CultFactoryArchives.desc
   components:
   - type: Sprite
     sprite: _Abisfera/WhiteDream/BloodCult/Entities/Structures/archives.rsi

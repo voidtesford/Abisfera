@@ -1,8 +1,8 @@
 ﻿- type: entity
   parent: SheetOtherBase
   id: RunedMetal
-  name: runic metal
-  description: An unusual sheet of metal with a pulsating rune.
+  name: ent-RunedMetal
+  description: ent-RunedMetal.desc
   suffix: Full
   components:
   - type: Sprite

@@ -1,8 +1,8 @@
 ﻿- type: entity
   id: CultPylon
   parent: BaseStructure
-  name: pylon
-  description: A floating crystal that slowly heals those faithful to Nar'Sie.
+  name: ent-CultPylon
+  description: ent-CultPylon.desc
   components:
   - type: Transform
     noRot: true

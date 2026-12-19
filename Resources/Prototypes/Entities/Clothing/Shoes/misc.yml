@@ -48,7 +48,6 @@
       collection: FootstepDuck # Goobstation - quack
       params:
         variation: 0.07
-  - type: WaddleWhenWorn # Goobstation
     tumbleIntensity: 10 # smaller than clown shoes
   - type: Construction
     graph: ClothingShoeSlippersDuck
@@ -69,7 +68,6 @@
       collection: FootstepLizardSlippers # Goobstation - weh
       params:
         variation: 0.02
-  - type: WaddleWhenWorn # Goobstation
     tumbleIntensity: 10 # smaller than clown shoes
   - type: Construction
     graph: ClothingShoeSlippersLizard

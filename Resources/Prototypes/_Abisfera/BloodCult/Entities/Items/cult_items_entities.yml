@@ -195,8 +195,8 @@
 - type: entity
   parent: RitualDagger
   id: RitualDaggerCult
-  name: ritual dagger
-  description: A strange dagger used by sinister groups for rituals and sacrifices. Cultists can use it to draw runes.
+  name: ent-RitualDaggerCult
+  description: ent-RitualDaggerCult.desc
   components:
   - type: CultItem
   - type: RuneDrawer

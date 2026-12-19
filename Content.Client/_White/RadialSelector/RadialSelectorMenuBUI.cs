@@ -1,4 +1,4 @@
-﻿using Content.Client.UserInterface.Controls;
+using Content.Client.UserInterface.Controls;
 using Content.Shared._White.RadialSelector;
 using JetBrains.Annotations;
 using Robust.Client.Graphics;
@@ -9,8 +9,7 @@ using Robust.Client.Input;
 namespace Content.Client._White.RadialSelector;
 
 [UsedImplicitly]
-public sealed class RadialSelectorMenuBUI(EntityUid owner, Enum uiKey)
-    : BasedRadialSelectorMenuBUI(owner, uiKey)
+public sealed class RadialSelectorMenuBUI : BasedRadialSelectorMenuBUI
 {
     [Dependency] private readonly IClyde _displayManager = default!;
     [Dependency] private readonly IInputManager _inputManager = default!;
@@ -24,6 +23,10 @@ public sealed class RadialSelectorMenuBUI(EntityUid owner, Enum uiKey)
     };
 
     private bool _openCentered;
+
+    public RadialSelectorMenuBUI(EntityUid owner, Enum uiKey) : base(owner, uiKey)
+    {
+    }
 
     protected override void Open()
     {
