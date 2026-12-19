@@ -10,7 +10,7 @@ using Robust.Shared.Map;
 namespace Content.Server._Abisfera.BloodCult.Items;
 
 /// <summary>
-/// Opens radial menu on runed metal and builds cult structures by consuming sheets.
+/// Builds cult structures from runed metal when a radial option is selected.
 /// </summary>
 public sealed class CultMetalRadialSystem : EntitySystem
 {
@@ -34,20 +34,7 @@ public sealed class CultMetalRadialSystem : EntitySystem
     public override void Initialize()
     {
         base.Initialize();
-        SubscribeLocalEvent<CultMetalRadialComponent, ActivatableUIOpenAttemptEvent>(OnTryOpen);
-        SubscribeLocalEvent<CultMetalRadialComponent, BeforeActivatableUIOpenEvent>(OnBeforeOpen);
         SubscribeLocalEvent<CultMetalRadialComponent, RadialSelectorSelectedMessage>(OnSelected);
-    }
-
-    private void OnTryOpen(Entity<CultMetalRadialComponent> ent, ref ActivatableUIOpenAttemptEvent args)
-    {
-        if (ent.Comp.Entries.Count == 0)
-            args.Cancel();
-    }
-
-    private void OnBeforeOpen(Entity<CultMetalRadialComponent> ent, ref BeforeActivatableUIOpenEvent args)
-    {
-        _ui.SetUiState(ent.Owner, RadialSelectorUiKey.Key, new RadialSelectorState(ent.Comp.Entries));
     }
 
     private void OnSelected(Entity<CultMetalRadialComponent> ent, ref RadialSelectorSelectedMessage args)

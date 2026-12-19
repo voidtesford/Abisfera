@@ -279,6 +279,7 @@
       types:
         Blunt: 1
   - type: EmitSoundOnUse
+    handle: false
     sound:
       path: /Audio/Items/pen_click.ogg
       params:

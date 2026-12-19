@@ -49,6 +49,15 @@ public sealed class RadialSelectorMenuBUI : BasedRadialSelectorMenuBUI
         ClearExistingContainers(_menu);
         CreateMenu(radialSelectorState.Entries, _menu);
         _openCentered = radialSelectorState.OpenCentered;
+
+        // Ensure menu is visible even if state arrived after Open()
+        if (!_menu.IsOpen)
+        {
+            if (_openCentered)
+                _menu.OpenCentered();
+            else
+                _menu.OpenCenteredAt(_inputManager.MouseScreenPosition.Position / _displayManager.ScreenSize);
+        }
     }
 
     protected override void Dispose(bool disposing)
