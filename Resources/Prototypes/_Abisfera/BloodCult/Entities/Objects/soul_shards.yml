@@ -1,6 +1,6 @@
-﻿- type: entity
-  name: soul shard
-  description: Mysterious glowing shard.
+- type: entity
+  name: ent-SoulShard
+  description: ent-SoulShard.desc
   parent: BaseItem
   id: SoulShard
   components:

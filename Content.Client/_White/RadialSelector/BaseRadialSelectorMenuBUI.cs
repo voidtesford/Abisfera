@@ -10,6 +10,7 @@ using Robust.Client.ResourceManagement;
 using Robust.Client.UserInterface;
 using Robust.Client.UserInterface.Controls;
 using Robust.Shared.Prototypes;
+using Robust.Shared.Utility;
 
 // ReSharper disable InconsistentNaming
 
@@ -19,13 +20,12 @@ public class RadialSelectorMenuBUIBase : BoundUserInterface
 {
     [Dependency] protected readonly IPrototypeManager ProtoManager = default!;
     [Dependency] protected readonly IResourceCache Resources = default!;
+    [Dependency] private readonly IComponentFactory _compFactory = default!;
 
     protected readonly ConstructionSystem _constructionSystem;
     protected readonly SpriteSystem _spriteSystem;
 
-    // Used to clearing on state changing
     private readonly HashSet<RadialContainer> _cachedContainers = new();
-
     private readonly Vector2 ItemSize = Vector2.One * 64;
 
     public RadialSelectorMenuBUIBase(EntityUid owner, Enum uiKey) : base(owner, uiKey)
@@ -39,7 +39,7 @@ public class RadialSelectorMenuBUIBase : BoundUserInterface
         var container = new RadialContainer
         {
             Name = !string.IsNullOrEmpty(parentCategory) ? parentCategory : "Main",
-            InitialRadius = 48f + 24f * MathF.Log(entries.Count),
+            InitialRadius = 48f + 24f * MathF.Log(Math.Max(entries.Count, 1)),
         };
 
         menu.AddChild(container);
@@ -47,25 +47,31 @@ public class RadialSelectorMenuBUIBase : BoundUserInterface
 
         foreach (var entry in entries)
         {
-            if (entry.Category != null)
+            // Never let one bad prototype kill the whole radial UI.
+            try
             {
-                var button = CreateButton(entry.Category.Name, _spriteSystem.Frame0(entry.Category.Icon));
-                button.TargetLayer = container;
-                CreateMenu(entry.Category.Entries, menu, entry.Category.Name);
-                container.AddChild(button);
-            }
-            else if (entry.Prototype != null)
-            {
-                var name = GetName(entry.Prototype);
-                var icon = GetTextures(entry);
-                var button = CreateButton(name, icon);
-                button.OnButtonUp += _ =>
+                if (entry.Category != null)
                 {
-                    var msg = new RadialSelectorSelectedMessage(entry.Prototype);
-                    SendPredictedMessage(msg);
-                };
-
-                container.AddChild(button);
+                    var button = CreateButton(entry.Category.Name, _spriteSystem.Frame0(entry.Category.Icon));
+                    button.TargetLayer = container;
+                    CreateMenu(entry.Category.Entries, menu, entry.Category.Name);
+                    container.AddChild(button);
+                }
+                else if (entry.Prototype != null)
+                {
+                    var name = GetName(entry.Prototype);
+                    var icons = GetTextures(entry);
+                    var button = CreateButton(name, icons);
+                    button.OnButtonUp += _ =>
+                    {
+                        SendPredictedMessage(new RadialSelectorSelectedMessage(entry.Prototype));
+                    };
+                    container.AddChild(button);
+                }
+            }
+            catch (Exception e)
+            {
+                Logger.Warning($"RadialSelector: skip entry ({entry.Prototype}): {e.Message}");
             }
         }
     }
@@ -81,31 +87,92 @@ public class RadialSelectorMenuBUIBase : BoundUserInterface
         return proto;
     }
 
+    /// <summary>
+    /// Icons without requiring every prototype to fully spawn (spawn breaks cult clothing etc.).
+    /// </summary>
     private List<Texture> GetTextures(RadialSelectorEntry entry)
     {
-        var result = new List<Texture>();
-        if (entry.Icon is not null)
+        try
         {
-            result.Add(_spriteSystem.Frame0(entry.Icon));
-            return result;
+            if (entry.Icon is not null)
+                return new List<Texture> { _spriteSystem.Frame0(entry.Icon) };
+
+            if (entry.Prototype is null)
+                return FallbackTexture();
+
+            if (!TryResolveEntityProto(entry.Prototype, out var entityProto) || entityProto is null)
+                return FallbackTexture();
+
+            // 1) Explicit Icon component — no entity spawn
+            if (entityProto.TryComp(out IconComponent? iconComp, _compFactory))
+                return new List<Texture> { _spriteSystem.GetIcon(iconComp) };
+
+            // 2) Sprite data from prototype registry (no spawn)
+            if (entityProto.Components.TryGetValue("Sprite", out var spriteEntry)
+                && spriteEntry.Component is SpriteComponent spriteComp)
+            {
+                // Prefer already-resolved icon
+                if (spriteComp.Icon is { } rsiLike)
+                    return new List<Texture> { rsiLike.Default };
+
+                // Load RSI from prototype sprite path field via specifier helpers
+                // Sprite YAML: sprite: path/to.rsi + state: icon
+                if (entityProto.TryComp(out SpriteComponent? sprite, _compFactory))
+                {
+                    // Attempt RSI states without dummy entity: use BaseRSI if deserializer filled it
+                    if (sprite.BaseRSI is { } baseRsi)
+                    {
+                        if (baseRsi.TryGetState(new RSI.StateId("icon"), out var iconState))
+                            return new List<Texture> { iconState.Frame0 };
+
+                        // first state
+                        foreach (var st in baseRsi)
+                        {
+                            return new List<Texture> { st.Frame0 };
+                        }
+                    }
+                }
+            }
+
+            // 3) Last resort: old path (may spawn) — isolated so failures don't break the menu
+            try
+            {
+                var textures = SpriteComponent.GetPrototypeTextures(entityProto, Resources)
+                    .Select(o => o.Default)
+                    .ToList();
+                if (textures.Count > 0)
+                    return textures;
+            }
+            catch (Exception e)
+            {
+                Logger.Debug($"RadialSelector: spawn-icon failed for {entry.Prototype}: {e.Message}");
+            }
+        }
+        catch (Exception e)
+        {
+            Logger.Warning($"RadialSelector: GetTextures {entry.Prototype}: {e.Message}");
         }
 
-        if (ProtoManager.TryIndex(entry.Prototype!, out var prototype))
-        {
-            result.AddRange(SpriteComponent.GetPrototypeTextures(prototype, Resources).Select(o => o.Default));
-            return result;
-        }
+        return FallbackTexture();
+    }
 
-        if (ProtoManager.TryIndex(entry.Prototype!, out ConstructionPrototype? constructionProto)
+    private bool TryResolveEntityProto(string id, out EntityPrototype? entityProto)
+    {
+        if (ProtoManager.TryIndex(id, out entityProto))
+            return true;
+
+        if (ProtoManager.TryIndex(id, out ConstructionPrototype? constructionProto)
             && _constructionSystem.TryGetRecipePrototype(constructionProto.ID, out var targetProtoId)
-            && ProtoManager.TryIndex(targetProtoId, out EntityPrototype? proto))
-        {
-            result.AddRange(SpriteComponent.GetPrototypeTextures(proto, Resources).Select(o => o.Default));
-            return result;
-        }
+            && ProtoManager.TryIndex(targetProtoId, out entityProto))
+            return true;
 
-        // No icons provided and no icons found in prototypes. There's nothing we can do.
-        return result;
+        entityProto = null;
+        return false;
+    }
+
+    private List<Texture> FallbackTexture()
+    {
+        return new List<Texture> { Resources.GetFallback<TextureResource>().Texture };
     }
 
     private RadialMenuButton CreateButton(string name, Texture icon)
@@ -117,21 +184,25 @@ public class RadialSelectorMenuBUIBase : BoundUserInterface
             SetSize = ItemSize
         };
 
-        var iconScale = ItemSize / icon.Size;
-        var texture = new TextureRect
+        var size = icon.Size;
+        if (size.X <= 0 || size.Y <= 0)
+            size = new Vector2i(32, 32);
+
+        button.AddChild(new TextureRect
         {
             VerticalAlignment = Control.VAlignment.Center,
             HorizontalAlignment = Control.HAlignment.Center,
             Texture = icon,
-            TextureScale = iconScale
-        };
-
-        button.AddChild(texture);
+            TextureScale = ItemSize / size
+        });
         return button;
     }
 
     private RadialMenuButton CreateButton(string name, List<Texture> icons)
     {
+        if (icons.Count == 0)
+            icons = FallbackTexture();
+
         var button = new RadialMenuButton
         {
             ToolTip = Loc.GetString(name),
@@ -139,16 +210,17 @@ public class RadialSelectorMenuBUIBase : BoundUserInterface
             SetSize = ItemSize
         };
 
-        var iconScale = ItemSize / icons[0].Size;
-        var texture = new LayeredTextureRect
+        var size = icons[0].Size;
+        if (size.X <= 0 || size.Y <= 0)
+            size = new Vector2i(32, 32);
+
+        button.AddChild(new LayeredTextureRect
         {
             VerticalAlignment = Control.VAlignment.Center,
             HorizontalAlignment = Control.HAlignment.Center,
             Textures = icons,
-            TextureScale = iconScale
-        };
-
-        button.AddChild(texture);
+            TextureScale = ItemSize / size
+        });
         return button;
     }
 

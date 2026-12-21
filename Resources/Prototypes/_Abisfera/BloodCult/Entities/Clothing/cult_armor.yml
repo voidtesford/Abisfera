@@ -1,8 +1,12 @@
-﻿- type: entity
-  parent: ClothingOuterHardsuitBase
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+# Abisfera: no ToggleableClothing — parent hardsuit Container vs Slot mismatch crashes spawn from forge.
+
+- type: entity
+  parent: [ClothingOuterBaseLarge, GeigerCounterClothing, AllowSuitStorageClothing]
   id: ClothingOuterCultArmor
-  name: true nar'sien hardened armor
-  description: heavily-armored exosuit worn by warriors of the Nar'Sien cult. It can withstand hard vacuum.
+  name: ent-ClothingOuterCultArmor
+  description: ent-ClothingOuterCultArmor.desc
   components:
   - type: Sprite
     sprite: _Abisfera/WhiteDream/BloodCult/Entities/Clothes/Outer/cult_armor.rsi
@@ -26,17 +30,15 @@
   - type: ExplosionResistance
     damageCoefficient: 0.5
   - type: TemperatureProtection
-    coefficient: 0.001
-  - type: ToggleableClothing
-    clothingPrototype: ClothingHeadHelmetCultArmor
+    heatingCoefficient: 0.001
+    coolingCoefficient: 0.001
   - type: CultItem
 
 - type: entity
-  parent: ClothingHeadHardsuitBase
+  parent: ClothingHeadBase
   id: ClothingHeadHelmetCultArmor
-  categories: [ HideSpawnMenu ]
-  name: true nar'sien hardened helmet
-  description: A heavily-armored helmet worn by warriors of the Nar'Sien cult. It can withstand hard vacuum.
+  name: ent-ClothingHeadHelmetCultArmor
+  description: ent-ClothingHeadHelmetCultArmor.desc
   components:
   - type: BreathMask
   - type: Sprite
@@ -48,12 +50,13 @@
   - type: PressureProtection
     highPressureMultiplier: 0.08
     lowPressureMultiplier: 1000
+  - type: CultItem
 
 - type: entity
-  parent: ClothingOuterRobesCult
+  parent: ClothingOuterBase
   id: ClothingOuterRobesCultTrue
-  name: flagellant's robe
-  description: Blood-soaked robes infused with dark magic; allows the user to move at inhuman speeds, but at the cost of increased damage.
+  name: ent-ClothingOuterRobesCultTrue
+  description: ent-ClothingOuterRobesCultTrue.desc
   components:
   - type: Sprite
     sprite: _Abisfera/WhiteDream/BloodCult/Entities/Clothes/Outer/cult_robe.rsi
@@ -70,47 +73,35 @@
         Slash: 1.4
         Piercing: 1.4
         Heat: 1.4
-  - type: ToggleableClothing
-    clothingPrototype: ClothingHeadHatHoodCultHoodTrue
-  - type: ContainerContainer
-    containers:
-      toggleable-clothing: !type:ContainerSlot { }
 
 - type: entity
-  parent: ClothingHeadHatHoodCulthood
+  parent: ClothingHeadBase
   id: ClothingHeadHatHoodCultHoodTrue
-  name: flagellant's hood
-  description: A blood-soaked hood infused with dark magic.
   categories: [ HideSpawnMenu ]
+  name: ent-ClothingHeadHatHoodCultHoodTrue
+  description: ent-ClothingHeadHatHoodCultHoodTrue.desc
   components:
   - type: Sprite
     sprite: _Abisfera/WhiteDream/BloodCult/Entities/Clothes/Helmet/cult_hood.rsi
   - type: Clothing
     sprite: _Abisfera/WhiteDream/BloodCult/Entities/Clothes/Helmet/cult_hood.rsi
-    equipSound: /Audio/Effects/rustle1.ogg
-    unequipSound: /Audio/Effects/rustle2.ogg
-  - type: ClothingSpeedModifier
-    walkModifier: 1.25
-    sprintModifier: 1.25
-  - type: Armor
-    modifiers:
-      coefficients:
-        Blunt: 1.4
-        Slash: 1.4
-        Piercing: 1.4
-        Heat: 1.4
 
 - type: entity
   parent: ClothingEyesBase
   id: ClothingEyeCultBlindfold
-  name: zealot's blindfold
-  description: May Nar'Sie guide you through the darkness and shield you from the light
+  name: ent-ClothingEyeCultBlindfold
+  description: ent-ClothingEyeCultBlindfold.desc
   components:
   - type: Sprite
     sprite: Clothing/Eyes/Misc/blindfold.rsi
     state: icon
   - type: Clothing
     sprite: Clothing/Eyes/Misc/blindfold.rsi
+  - type: Icon
+    sprite: Clothing/Eyes/Misc/blindfold.rsi
+    state: icon
+  - type: Item
+    size: Small
   - type: FlashImmunity
   - type: EyeProtection
   - type: ShowHealthBars
@@ -120,5 +111,3 @@
   - type: ShowHealthIcons
     damageContainers:
     - Biological
-  # TODO: ADD NIGHT VISION
-

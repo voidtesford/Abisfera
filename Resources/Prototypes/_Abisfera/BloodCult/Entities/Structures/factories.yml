@@ -85,6 +85,7 @@
     - prototype: MirrorShieldCult
     - prototype: EldritchLongsword
     - prototype: ClothingOuterCultArmor
+    - prototype: ClothingHeadHelmetCultArmor
     - prototype: ClothingOuterRobesCultTrue
   - type: Construction
     graph: CultFactoryForge

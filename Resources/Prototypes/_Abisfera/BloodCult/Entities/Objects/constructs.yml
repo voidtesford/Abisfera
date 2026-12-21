@@ -1,4 +1,4 @@
-﻿- type: entity
+- type: entity
   id: ConstructShell
   name: construct shell
   description: empty construct shell
@@ -64,8 +64,8 @@
         layer:
         - FlyingMobLayer
   - type: Damageable
-    damageContainer: CorporealSpirit
-    damageModifierSet: CorporealSpirit
+    damageContainer: ManifestedSpirit
+    damageModifierSet: ManifestedSpirit
   - type: MobThresholds
     thresholds:
       0: Alive
