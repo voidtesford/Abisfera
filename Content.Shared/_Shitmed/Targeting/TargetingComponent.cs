@@ -30,8 +30,7 @@ public sealed partial class TargetingComponent : Component
         {
             TargetBodyPart.Chest, new Dictionary<TargetBodyPart, float>
             {
-                { TargetBodyPart.Chest, 1f }, // If you change this, suicide system won't work properly. So I won't even be able to ask you to kill yourself for doing this.
-            }
+                { TargetBodyPart.Chest, 0.45f },{ TargetBodyPart.Head, 0.08f },{ TargetBodyPart.Groin, 0.12f },{ TargetBodyPart.LeftArm, 0.08f },{ TargetBodyPart.RightArm, 0.08f },{ TargetBodyPart.LeftHand, 0.03f },{ TargetBodyPart.RightHand, 0.03f },{ TargetBodyPart.LeftLeg, 0.06f },{ TargetBodyPart.RightLeg, 0.06f },{ TargetBodyPart.LeftFoot, 0.005f },{ TargetBodyPart.RightFoot, 0.005f },}
         },
         {
             TargetBodyPart.Groin, new Dictionary<TargetBodyPart, float>

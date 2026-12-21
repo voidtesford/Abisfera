@@ -246,7 +246,7 @@
     emotes:
       50: ["Scream"] # >50 of alive HP. Scream only
       80: ["Scream", "Crying"] # Precrit. Crying and scream
-    emoteChance: 0.6
+    emoteChance: 0
     withChat: true
     hiddenFromChatWindow: true
     emoteCooldown: 8

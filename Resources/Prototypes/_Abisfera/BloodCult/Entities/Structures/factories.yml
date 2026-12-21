@@ -1,4 +1,4 @@
-﻿- type: entity
+- type: entity
   id: CultFactoryBase
   parent: BaseStructure
   name: base cult factory
@@ -40,6 +40,7 @@
           collection: MetalBreak
   - type: Appearance
   - type: TimedFactory
+  - type: CultRestricted
   - type: UserInterface
     interfaces:
       enum.RadialSelectorUiKey.Key:

@@ -108,7 +108,7 @@
       - !type:EntityAnchored { }
       steps:
       - material: RunedMetal
-        amount: 1
+        amount: 2
         doAfter: 2
   - node: wall
     entity: WallCult
