@@ -1,7 +1,7 @@
 - type: cargoProduct
   id: BeekeepingSupplies
   icon:
-    sprite: Objects/Misc/honeycomb_frame.rsi
+    sprite: _Abisfera/Objects/Beekeeping/honeyframe.rsi
     state: icon
   product: CrateBeekeepingSupplies
   cost: 3000

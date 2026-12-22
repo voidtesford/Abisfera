@@ -1,3 +1,12 @@
+# Стак сот
+- type: stack
+  id: Honeycomb
+  name: stack-honeycomb
+  icon: { sprite: Objects/Consumable/Food/Baked/misc.rsi, state: honeybar }
+  spawn: Honeycomb
+  maxCount: 30
+
+# Улей
 - type: entity
   id: Apiary
   name: apiary
@@ -5,90 +14,119 @@
   parent: BaseStructure
   components:
   - type: Sprite
-    sprite: Structures/Decoration/apiary.rsi
+    sprite: _Abisfera/Objects/Beekeeping/apiary.rsi
     state: icon
+    scale: 0.5, 0.5
   - type: InteractionOutline
+  - type: Clickable
   - type: Beehive
     maxFrames: 3
-    productionInterval: 45
-    beeCount: 5
+    honeycombCost: 100
+    beeCost: 50
+    beeSpawnChance: 0.20
+    beeSpawnInterval: 2
+    visitInterval: 4
+    plantVisitCooldown: 20
+    plantSearchRadius: 8
+    lazyChance: 0.15
+    maxHoneyPerFrame: 10
+    maxBeesPerFrame: 5
   - type: ContainerContainer
     containers:
       frames: !type:Container
-        capacity: 3
       honey: !type:Container
-        capacity: 10
+  - type: Construction
+    graph: Apiary
+    node: apiary
 
+# Рамка
 - type: entity
   id: HoneycombFrame
   name: honeycomb frame
-  description: A wooden frame that bees use to build honeycombs. More frames = faster honey production.
+  description: A wooden frame that bees use to build honeycombs. More frames = more bees and honey capacity.
   parent: BaseItem
   components:
   - type: Sprite
-    sprite: Objects/Misc/honeycomb_frame.rsi
+    sprite: _Abisfera/Objects/Beekeeping/honeyframe.rsi
     state: icon
+    scale: 0.5, 0.5
   - type: Item
     size: Small
   - type: HoneycombFrame
 
+# Пчелиная матка
 - type: entity
   id: QueenBeePacket
-  name: queen bee packet
-  description: A small packet containing a queen bee. Use it on an apiary to start a colony.
+  name: queen bee
+  description: A queen bee. Place into an apiary to start a colony. You can inject 5u of a reagent into her first.
   parent: BaseItem
   components:
   - type: Sprite
-    sprite: Objects/Misc/queen_bee.rsi
-    state: icon
+    sprite: Mobs/Animals/bee.rsi
+    state: 0
+    scale: 0.8, 0.8
   - type: Item
     size: Tiny
   - type: QueenBee
 
+# Соты (стакаются, можно измельчить в грайндере → мёд)
 - type: entity
   id: Honeycomb
   name: honeycomb
-  description: A piece of honeycomb filled with honey.
+  description: A piece of honeycomb filled with honey. Can be stacked or ground for honey.
   parent: BaseItem
   components:
   - type: Sprite
-    sprite: Objects/Consumable/Food/honeycomb.rsi
-    state: icon
+    sprite: Objects/Consumable/Food/Baked/misc.rsi
+    state: honeybar
   - type: Item
     size: Tiny
+  - type: Stack
+    stackType: Honeycomb
+    count: 1
   - type: SolutionContainerManager
     solutions:
       food:
-        maxVol: 15
+        maxVol: 20
         reagents:
         - ReagentId: Honey
-          Quantity: 5
+          Quantity: 10
+  - type: Extractable
+    grindableSolutionName: food
+  - type: DrawableSolution
+    solution: food
+  - type: InjectableSolution
+    solution: food
+  - type: RefillableSolution
+    solution: food
+  - type: DrainableSolution
+    solution: food
+  - type: ExaminableSolution
+    solution: food
 
+# Бутылочка королевского желе
 - type: entity
-  id: RoyalJelly
-  name: royal jelly
-  description: A rare substance used to create new queens. Requires 5 units.
-  parent: BaseItem
+  id: RoyalJellyBottle
+  name: royal jelly bottle
+  description: A small bottle of royal jelly.
+  parent: BaseChemistryEmptyBottle
   components:
-  - type: Sprite
-    sprite: Objects/Consumable/Food/snacks.rsi
-    state: honeybun
-  - type: Item
-    size: Tiny
-  - type: RoyalJelly
+  - type: Label
+    currentLabel: royal jelly
   - type: SolutionContainerManager
     solutions:
-      food:
+      drink:
         maxVol: 10
         reagents:
         - ReagentId: RoyalJelly
-          Quantity: 5
+          Quantity: 10
 
+# Реагент: мёд
 - type: reagent
   id: Honey
-  name: honey
-  desc: Sweet golden honey produced by bees. A very weak healing agent.
-  physicalDesc: viscous
+  name: reagent-name-honey
+  desc: reagent-desc-honey
+  physicalDesc: reagent-physical-desc-viscous
   flavor: sweet
   color: "#E8A317"
   metabolisms:
@@ -107,10 +145,47 @@
             Poison: -0.3
             Heat: -0.3
 
+# Реагент: королевское желе
 - type: reagent
   id: RoyalJelly
-  name: royal jelly
-  desc: A rare bee product used to create new queens.
-  physicalDesc: thick
+  name: reagent-name-royal-jelly
+  desc: reagent-desc-royal-jelly
+  physicalDesc: reagent-physical-desc-thick
   flavor: sweet
   color: "#39FF14"
+  metabolisms:
+    Medicine:
+      effects:
+      - !type:HealthChange
+        damage:
+          types:
+            Blunt: -1
+            Slash: -1
+            Piercing: -1
+            Poison: -1
+
+# Костюм пчеловода
+- type: entity
+  parent: ClothingOuterBase
+  id: ClothingOuterBeekeeperSuit
+  name: beekeeper suit
+  description: Protects from bee stings.
+  components:
+  - type: Sprite
+    sprite: _Abisfera/Clothing/OuterClothing/beekeepersuit.rsi
+    scale: 0.5, 0.5
+  - type: Clothing
+    sprite: _Abisfera/Clothing/OuterClothing/beekeepersuit.rsi
+
+# Шляпа пчеловода
+- type: entity
+  parent: ClothingHeadBase
+  id: ClothingHeadBeekeeperHat
+  name: beekeeper hat
+  description: Protects the head from bee stings.
+  components:
+  - type: Sprite
+    sprite: _Abisfera/Clothing/Head/beekeeperhat.rsi
+    scale: 0.5, 0.5
+  - type: Clothing
+    sprite: _Abisfera/Clothing/Head/beekeeperhat.rsi

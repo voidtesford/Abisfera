@@ -1,17 +1,10 @@
+# 40 мёда + 5 нестабильного мутагена → 5 королевского желе
 - type: reaction
   id: RoyalJelly
   reactants:
     Honey:
-      amount: 1
-    Omnizine:
-      amount: 1
-    Dylovene:
-      amount: 1
-    Bicaridine:
-      amount: 1
-    RobustHarvest:
-      amount: 1
-    Slime:
-      amount: 1
+      amount: 40
+    UnstableMutagen:
+      amount: 5
   products:
-    RoyalJelly: 1
+    RoyalJelly: 5
