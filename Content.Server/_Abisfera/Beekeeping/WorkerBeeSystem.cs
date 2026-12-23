@@ -8,7 +8,7 @@ using System.Numerics;
 namespace Content.Server._Abisfera.Beekeeping;
 
 /// <summary>
-/// Рабочие пчёлы сами баффают растения и приносят ресурсы родному улью.
+/// Рабочие пчёлы сами баффают растения и приносят ресурсы родному улью (как в SS13).
 /// </summary>
 public sealed class WorkerBeeSystem : EntitySystem
 {
@@ -25,7 +25,6 @@ public sealed class WorkerBeeSystem : EntitySystem
         var query = EntityQueryEnumerator<WorkerBeeComponent, TransformComponent>();
         while (query.MoveNext(out var uid, out var bee, out var xform))
         {
-            // Без улья — просто декоративная/дикая, не работаем
             if (bee.Hive is not { Valid: true } hiveUid || !Exists(hiveUid))
                 continue;
 
@@ -38,6 +37,7 @@ public sealed class WorkerBeeSystem : EntitySystem
 
             bee.WorkAccumulator = 0f;
 
+            // Ленивые пчёлы
             if (_random.Prob(bee.LazyChance))
                 continue;
 
@@ -69,7 +69,6 @@ public sealed class WorkerBeeSystem : EntitySystem
             if (dist > radius)
                 continue;
 
-            // Не долбить одно и то же растение слишком часто
             if (bee.LastPlant == plantUid &&
                 (now - bee.LastPlantTime).TotalSeconds < bee.PlantCooldown)
                 continue;
@@ -84,7 +83,6 @@ public sealed class WorkerBeeSystem : EntitySystem
         if (bestPlant == EntityUid.Invalid || !TryComp<PlantHolderComponent>(bestPlant, out var target))
             return;
 
-        // Перемещаемся к растению (визуально «летим» работать)
         var plantCoords = Transform(bestPlant).Coordinates;
         var offset = new Vector2(_random.NextFloat(-0.35f, 0.35f), _random.NextFloat(-0.35f, 0.35f));
         _xform.SetCoordinates(beeUid, plantCoords.Offset(offset));
@@ -92,10 +90,10 @@ public sealed class WorkerBeeSystem : EntitySystem
         bee.LastPlant = bestPlant;
         bee.LastPlantTime = now;
 
-        // Одна пчела = +10 ресурсов улью
+        // Ресурсы улью (SS13: pollination → bee_resources)
         hive.Resources += 10f;
 
-        // Баффы растения — от пчелы, с шансами
+        // Баффы лотка
         var maxHealth = target.Seed?.Endurance ?? 100f;
         target.Health = Math.Min(maxHealth, target.Health + 0.5f);
 
@@ -108,7 +106,6 @@ public sealed class WorkerBeeSystem : EntitySystem
         if (_random.Prob(0.33f))
             target.YieldMod = Math.Min(2, target.YieldMod + 1);
 
-        // Распыление реагента колонии
         var chem = bee.ChemicalId ?? hive.ChemicalId;
         if (chem != null &&
             _solutions.TryGetSolution(bestPlant, target.SoilSolutionName, out var soln, out _))

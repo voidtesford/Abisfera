@@ -1,22 +1,23 @@
-- type: cargoProduct
-  id: BeekeepingSupplies
-  icon:
-    sprite: _Abisfera/Objects/Beekeeping/honeyframe.rsi
-    state: icon
-  product: CrateBeekeepingSupplies
-  cost: 3000
-  category: cargoproduct-category-name-service
-  group: market
-
+# Ящик пчеловодства — locked hydro secure
 - type: entity
-  id: CrateBeekeepingSupplies
-  parent: CrateGenericSteel
-  name: beekeeping supplies crate
-  description: Contains honeycomb frames and a queen bee packet.
+  id: CrateBeekeepingStarter
+  parent: CrateHydroSecure
+  name: beekeeping starter crate
+  description: Contains a queen bee and three honeycomb frames.
   components:
   - type: StorageFill
     contents:
-      - id: HoneycombFrame
-        amount: 3
-      - id: QueenBeePacket
-        amount: 1
+    - id: QueenBeePacket
+      amount: 1
+    - id: HoneycombFrame
+      amount: 3
+
+- type: cargoProduct
+  id: BeekeepingStarter
+  icon:
+    sprite: Structures/Storage/Crates/hydro_secure.rsi
+    state: icon
+  product: CrateBeekeepingStarter
+  cost: 2000
+  category: cargoproduct-category-name-hydroponics
+  group: market

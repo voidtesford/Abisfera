@@ -17,6 +17,8 @@
     sprite: _Abisfera/Objects/Beekeeping/apiary.rsi
     state: icon
     scale: 0.5, 0.5
+    noRot: true
+    drawdepth: Objects
   - type: InteractionOutline
   - type: Clickable
   - type: Beehive
@@ -129,6 +131,8 @@
   physicalDesc: reagent-physical-desc-viscous
   flavor: sweet
   color: "#E8A317"
+  viscosity: 0.45
+  friction: 1.4
   metabolisms:
     Food:
       effects:
@@ -153,6 +157,8 @@
   physicalDesc: reagent-physical-desc-thick
   flavor: sweet
   color: "#39FF14"
+  viscosity: 0.55
+  friction: 1.5
   metabolisms:
     Medicine:
       effects:
@@ -164,28 +170,40 @@
             Piercing: -1
             Poison: -1
 
-# Костюм пчеловода
-- type: entity
-  parent: ClothingOuterBase
-  id: ClothingOuterBeekeeperSuit
-  name: beekeeper suit
-  description: Protects from bee stings.
-  components:
-  - type: Sprite
-    sprite: _Abisfera/Clothing/OuterClothing/beekeepersuit.rsi
-    scale: 0.5, 0.5
-  - type: Clothing
-    sprite: _Abisfera/Clothing/OuterClothing/beekeepersuit.rsi
 
-# Шляпа пчеловода
+
+
+# Мирная рабочая пчела (без слоёв DamageState — крашило клиент)
 - type: entity
-  parent: ClothingHeadBase
-  id: ClothingHeadBeekeeperHat
-  name: beekeeper hat
-  description: Protects the head from bee stings.
+  id: WorkerBee
+  name: bee
+  description: A hardworking bee from the apiary. Peaceful.
   components:
   - type: Sprite
-    sprite: _Abisfera/Clothing/Head/beekeeperhat.rsi
-    scale: 0.5, 0.5
-  - type: Clothing
-    sprite: _Abisfera/Clothing/Head/beekeeperhat.rsi
+    drawdepth: Mobs
+    sprite: Mobs/Animals/bee.rsi
+    state: 0
+  - type: Physics
+    bodyType: KinematicController
+  - type: Fixtures
+    fixtures:
+      fix1:
+        shape:
+          !type:PhysShapeCircle
+          radius: 0.2
+        density: 10
+        mask:
+        - SmallMobMask
+        layer:
+        - SmallMobLayer
+  - type: MobState
+  - type: MobThresholds
+    thresholds:
+      0: Alive
+      10: Dead
+  - type: MovementSpeedModifier
+    baseWalkSpeed: 3
+    baseSprintSpeed: 4
+  - type: Clickable
+  - type: InteractionOutline
+  - type: WorkerBee

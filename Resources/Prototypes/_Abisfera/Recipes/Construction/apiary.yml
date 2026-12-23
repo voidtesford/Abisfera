@@ -1,7 +1,7 @@
-- type: construction
+﻿- type: construction
   id: Apiary
-  name: apiary
-  description: A wooden beehive.
+  name: construction-recipe-apiary
+  description: construction-recipe-apiary-desc
   graph: Apiary
   startNode: start
   targetNode: apiary
@@ -11,6 +11,9 @@
   canRotate: false
   conditions:
     - !type:TileNotBlocked
+  icon:
+    sprite: _Abisfera/Objects/Beekeeping/apiary.rsi
+    state: icon
 
 - type: constructionGraph
   id: Apiary

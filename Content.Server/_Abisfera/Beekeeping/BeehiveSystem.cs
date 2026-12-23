@@ -5,18 +5,18 @@ using Content.Shared.Examine;
 using Content.Shared.Interaction;
 using Content.Shared.Popups;
 using Content.Shared.Stacks;
+using Content.Shared.Hands.EntitySystems;
+using Content.Shared.Verbs;
 using Robust.Shared.Containers;
 using Robust.Shared.Prototypes;
 using Robust.Shared.Random;
-using Robust.Shared.Spawners;
-using Robust.Shared.Timing;
 using System.Numerics;
 
 namespace Content.Server._Abisfera.Beekeeping;
 
 /// <summary>
-/// Улей: матка, рамки, лимит пчёл, производство сот.
-/// Работу с растениями делают WorkerBee (см. WorkerBeeSystem).
+/// Улей как в SS13: матка, рамки, рост роя, соты.
+/// Соты — пустой рукой. Матку можно извлечь (verb / Alt+клик).
 /// </summary>
 public sealed class BeehiveSystem : EntitySystem
 {
@@ -26,8 +26,10 @@ public sealed class BeehiveSystem : EntitySystem
     [Dependency] private readonly IRobustRandom _random = default!;
     [Dependency] private readonly SharedTransformSystem _xform = default!;
     [Dependency] private readonly SharedStackSystem _stack = default!;
+    [Dependency] private readonly SharedHandsSystem _hands = default!;
 
-    private static readonly EntProtoId WorkerBeeProto = "MobBee";
+    private static readonly EntProtoId WorkerBeeProto = "WorkerBee";
+    private static readonly EntProtoId QueenProto = "QueenBeePacket";
 
     public override void Initialize()
     {
@@ -35,6 +37,7 @@ public sealed class BeehiveSystem : EntitySystem
         SubscribeLocalEvent<BeehiveComponent, InteractUsingEvent>(OnHiveInteractUsing);
         SubscribeLocalEvent<BeehiveComponent, InteractHandEvent>(OnHiveInteractHand);
         SubscribeLocalEvent<BeehiveComponent, ExaminedEvent>(OnExamined);
+        SubscribeLocalEvent<BeehiveComponent, GetVerbsEvent<AlternativeVerb>>(OnGetAltVerbs);
         SubscribeLocalEvent<QueenBeeComponent, InteractUsingEvent>(OnQueenInteractUsing);
     }
 
@@ -56,6 +59,47 @@ public sealed class BeehiveSystem : EntitySystem
         args.PushMarkup($"Ресурсы: {component.Resources:0}");
         if (component.ChemicalId != null)
             args.PushMarkup($"Реагент колонии: [color=yellow]{component.ChemicalId}[/color]");
+        if (component.HasQueen)
+            args.PushMarkup("[color=gray]Alt+клик — извлечь матку[/color]");
+    }
+
+    private void OnGetAltVerbs(EntityUid uid, BeehiveComponent component, GetVerbsEvent<AlternativeVerb> args)
+    {
+        if (!args.CanAccess || !args.CanInteract)
+            return;
+
+        if (!component.HasQueen)
+            return;
+
+        args.Verbs.Add(new AlternativeVerb
+        {
+            Text = "Извлечь матку",
+            Priority = 2,
+            Act = () => TryExtractQueen(uid, component, args.User)
+        });
+    }
+
+    private void TryExtractQueen(EntityUid uid, BeehiveComponent component, EntityUid user)
+    {
+        if (!component.HasQueen)
+        {
+            _popup.PopupEntity("В улье нет матки.", uid, user);
+            return;
+        }
+
+        component.HasQueen = false;
+
+        var coords = Transform(user).Coordinates;
+        var queen = SpawnAtPosition(QueenProto, coords);
+
+        if (TryComp<QueenBeeComponent>(queen, out var queenComp))
+            queenComp.ChemicalId = component.ChemicalId;
+
+        // В свободную руку, иначе на пол у ног
+        if (!_hands.TryPickupAnyHand(user, queen))
+            _xform.SetCoordinates(queen, coords);
+
+        _popup.PopupEntity("Вы извлекли матку. Без неё колония не работает.", uid, user);
     }
 
     private void OnHiveInteractUsing(EntityUid uid, BeehiveComponent component, InteractUsingEvent args)
@@ -81,7 +125,6 @@ public sealed class BeehiveSystem : EntitySystem
             QueueDel(args.Used);
             _popup.PopupEntity("Матка помещена в улей. Колония начинает работать.", uid, args.User);
             args.Handled = true;
-            // Сразу выпустим первую пчелу
             SyncWorkers(uid, component);
             return;
         }
@@ -130,14 +173,42 @@ public sealed class BeehiveSystem : EntitySystem
         if (args.Handled)
             return;
 
+        if (!TryComp<SolutionContainerManagerComponent>(args.Used, out var manager))
+            return;
+
+        // Митоз: 5u RoyalJelly → вторая матка
+        foreach (var (name, soln) in _solutions.EnumerateSolutions((args.Used, manager)))
+        {
+            if (name == null)
+                continue;
+
+            var solution = soln.Comp.Solution;
+            var need = FixedPoint2.New(5);
+            var have = FixedPoint2.Zero;
+            foreach (var r in solution.Contents)
+            {
+                if (r.Reagent.Prototype == "RoyalJelly")
+                    have += r.Quantity;
+            }
+
+            if (have < need)
+                continue;
+
+            var removed = _solutions.RemoveReagent(soln, "RoyalJelly", need);
+            if (removed < need)
+                continue;
+
+            SpawnAtPosition(QueenProto, Transform(uid).Coordinates);
+            _popup.PopupEntity("Матка делится! Появилась вторая пчелиная матка.", uid, args.User);
+            args.Handled = true;
+            return;
+        }
+
         if (component.ChemicalId != null)
         {
             _popup.PopupEntity("Матка уже модифицирована реагентом.", uid, args.User);
             return;
         }
-
-        if (!TryComp<SolutionContainerManagerComponent>(args.Used, out var manager))
-            return;
 
         foreach (var (name, soln) in _solutions.EnumerateSolutions((args.Used, manager)))
         {
@@ -185,7 +256,6 @@ public sealed class BeehiveSystem : EntitySystem
             var frames = GetFrameCount(uid);
             if (frames <= 0)
             {
-                // Без рамок держим одну пчелу
                 SyncWorkers(uid, hive);
                 continue;
             }
@@ -193,7 +263,6 @@ public sealed class BeehiveSystem : EntitySystem
             var maxBees = frames * hive.MaxBeesPerFrame;
             var maxHoney = frames * hive.MaxHoneyPerFrame;
 
-            // Рост логического числа пчёл
             hive.BeeSpawnAccumulator += frameTime;
             if (hive.BeeSpawnAccumulator >= hive.BeeSpawnInterval)
             {
@@ -207,14 +276,12 @@ public sealed class BeehiveSystem : EntitySystem
                 }
             }
 
-            // Соты
             if (hive.Resources >= hive.HoneycombCost && CountHoneycombs(uid) < maxHoney)
             {
                 hive.Resources -= hive.HoneycombCost;
                 TryAddHoneycomb(uid, hive, xform);
             }
 
-            // Сверяем живых рабочих с BeeCount
             hive.SyncAccumulator += frameTime;
             if (hive.SyncAccumulator >= hive.SyncInterval)
             {
@@ -224,9 +291,6 @@ public sealed class BeehiveSystem : EntitySystem
         }
     }
 
-    /// <summary>
-    /// Держит на карте ровно BeeCount рабочих от этого улья (добивает недостающих).
-    /// </summary>
     private void SyncWorkers(EntityUid hiveUid, BeehiveComponent hive)
     {
         var alive = new List<EntityUid>();
@@ -237,7 +301,6 @@ public sealed class BeehiveSystem : EntitySystem
                 alive.Add(beeUid);
         }
 
-        // Лишних убираем (если BeeCount уменьшился)
         while (alive.Count > hive.BeeCount)
         {
             var last = alive[^1];
@@ -245,7 +308,6 @@ public sealed class BeehiveSystem : EntitySystem
             QueueDel(last);
         }
 
-        // Недостающих спавним у улья — они сами полетят к растениям
         var need = hive.BeeCount - alive.Count;
         if (need <= 0)
             return;
@@ -260,9 +322,8 @@ public sealed class BeehiveSystem : EntitySystem
             worker.Hive = hiveUid;
             worker.ChemicalId = hive.ChemicalId;
             worker.SearchRadius = hive.PlantSearchRadius;
-
-            // Не деспавним по таймеру — живут, пока колония их держит
-            // Если убьют — SyncWorkers доспавнит
+            // Ленивость заметнее (~1/3 тиков пропускают)
+            worker.LazyChance = 0.33f;
         }
     }
 

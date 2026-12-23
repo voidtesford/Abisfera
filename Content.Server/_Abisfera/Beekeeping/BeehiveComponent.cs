@@ -87,22 +87,20 @@ public sealed partial class WorkerBeeComponent : Component
     [DataField]
     public float SprayAmount = 5f;
 
-    /// <summary>Интервал попытки работы.</summary>
     [DataField]
     public float WorkInterval = 5f;
 
     public float WorkAccumulator;
 
-    /// <summary>Кулдаун повторной работы на том же растении.</summary>
     [DataField]
     public float PlantCooldown = 20f;
 
     public EntityUid? LastPlant;
     public TimeSpan LastPlantTime;
 
-    /// <summary>Шанс «полениться» и не работать в этот тик.</summary>
+    /// <summary>Ленивые пчёлы — шанс пропустить тик (как в SS13).</summary>
     [DataField]
-    public float LazyChance = 0.15f;
+    public float LazyChance = 0.33f;
 
     [DataField]
     public float SearchRadius = 8f;
