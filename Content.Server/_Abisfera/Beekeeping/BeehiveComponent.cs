@@ -13,16 +13,16 @@ public sealed partial class BeehiveComponent : Component
     public float Resources;
 
     [DataField]
-    public float HoneycombCost = 100f;
+    public float HoneycombCost = 120f;
 
     [DataField]
-    public float BeeCost = 50f;
+    public float BeeCost = 60f;
 
     [DataField]
-    public float BeeSpawnChance = 0.20f;
+    public float BeeSpawnChance = 0.12f;
 
     [DataField]
-    public float BeeSpawnInterval = 2f;
+    public float BeeSpawnInterval = 5f;
 
     public float BeeSpawnAccumulator;
 
@@ -88,19 +88,19 @@ public sealed partial class WorkerBeeComponent : Component
     public float SprayAmount = 5f;
 
     [DataField]
-    public float WorkInterval = 5f;
+    public float WorkInterval = 8f;
 
     public float WorkAccumulator;
 
     [DataField]
-    public float PlantCooldown = 20f;
+    public float PlantCooldown = 25f;
 
     public EntityUid? LastPlant;
     public TimeSpan LastPlantTime;
 
     /// <summary>Ленивые пчёлы — шанс пропустить тик (как в SS13).</summary>
     [DataField]
-    public float LazyChance = 0.33f;
+    public float LazyChance = 0.50f;
 
     [DataField]
     public float SearchRadius = 8f;

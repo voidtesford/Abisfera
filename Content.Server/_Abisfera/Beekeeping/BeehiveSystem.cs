@@ -323,7 +323,7 @@ public sealed class BeehiveSystem : EntitySystem
             worker.ChemicalId = hive.ChemicalId;
             worker.SearchRadius = hive.PlantSearchRadius;
             // Ленивость заметнее (~1/3 тиков пропускают)
-            worker.LazyChance = 0.33f;
+            worker.LazyChance = 0.50f;
         }
     }
 

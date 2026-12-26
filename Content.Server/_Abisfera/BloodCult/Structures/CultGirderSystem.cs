@@ -20,11 +20,18 @@ public sealed class CultGirderSystem : EntitySystem
     [Dependency] private readonly StackSystem _stack = default!;
     [Dependency] private readonly SharedSolutionContainerSystem _solution = default!;
     [Dependency] private readonly SharedBodySystem _body = default!;
+    [Dependency] private readonly SharedTransformSystem _xform = default!;
 
-    private static readonly EntProtoId WallProto = "CultWall";
+    /// <summary>Стена как в CultMetalRadial (WallCult).</summary>
+    private static readonly EntProtoId WallProto = "WallCult";
     private static readonly EntProtoId MetalProto = "RunedMetal";
-    private const int MetalReturn = 2;
-    private const int MetalToWall = 2;
+
+    /// <summary>С разборки балки — 1 рунический метал.</summary>
+    private const int MetalReturn = 1;
+
+    /// <summary>С балки в стену — 1 рунический метал.</summary>
+    private const int MetalToWall = 1;
+
     private const string HolyReagent = "Holywater";
     private static readonly FixedPoint2 HolyAmount = FixedPoint2.New(40);
 
@@ -43,6 +50,7 @@ public sealed class CultGirderSystem : EntitySystem
         if (!HasComp<BloodCultistComponent>(args.User))
             return;
 
+        // Кинжал культа — разборка
         if (HasComp<RuneDrawerComponent>(args.Used))
         {
             args.Handled = true;
@@ -51,17 +59,23 @@ public sealed class CultGirderSystem : EntitySystem
         }
 
         var protoId = MetaData(args.Used).EntityPrototype?.ID;
-        if (protoId is not ("RunedMetal" or "RunedMetalSheets"))
+        if (protoId is not ("RunedMetal" or "RunedMetal1" or "RunedMetalSheets"))
             return;
 
         if (!TryComp<StackComponent>(args.Used, out var stack) || stack.Count < MetalToWall)
+        {
+            _popup.PopupEntity(Loc.GetString("cult-metal-not-enough", ("amount", MetalToWall)), girder, args.User);
             return;
+        }
 
         args.Handled = true;
         _stack.ReduceCount(args.Used, MetalToWall);
+
         var pos = Transform(girder).Coordinates;
         Del(girder.Owner);
-        Spawn(WallProto, pos);
+        var wall = Spawn(WallProto, pos);
+        if (TryComp(wall, out TransformComponent? xform))
+            _xform.AnchorEntity((wall, xform));
     }
 
     private void OnDaggerHit(Entity<RuneDrawerComponent> dagger, ref MeleeHitEvent args)

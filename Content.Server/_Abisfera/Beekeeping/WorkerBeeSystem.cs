@@ -91,7 +91,7 @@ public sealed class WorkerBeeSystem : EntitySystem
         bee.LastPlantTime = now;
 
         // Ресурсы улью (SS13: pollination → bee_resources)
-        hive.Resources += 10f;
+        hive.Resources += 7f;
 
         // Баффы лотка
         var maxHealth = target.Seed?.Endurance ?? 100f;
