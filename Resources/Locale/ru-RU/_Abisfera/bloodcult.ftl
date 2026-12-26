@@ -139,3 +139,7 @@ cult-girder-not-cultist = Только культист может это сде
 cult-structure-shock = Конструкция культа бьёт тебя током!
 cult-dagger-purge-holy = Кинжал выжигает святую воду ({$amount} ед.).
 cult-dagger-purge-holy-self = Ритуальный кинжал выжигает из тебя святую воду ({$amount} ед.).
+narsie-ghost-harvester = Ты принял форму жнеца Нар'Си. Уничтожь неверных!
+narsie-ghost-no-mind = Нет разума для вселения.
+narsie-verb-become-harvester = Стать жнецом Нар'Си
+narsie-cultist-harvester = Кровь зовёт — ты стал жнецом!

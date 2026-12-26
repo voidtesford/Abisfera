@@ -28,7 +28,7 @@ public sealed class CultMetalRadialSystem : EntitySystem
         ["CultFactoryAltar"] = ("CultFactoryAltar", 3),
         ["CultFactoryForge"] = ("CultFactoryForge", 3),
         ["CultFactoryArchives"] = ("CultFactoryArchives", 3),
-        ["WallCult"] = ("WallCult", 2),
+        ["WallCult"] = ("WallCult", 1),
     };
 
     public override void Initialize()

@@ -271,7 +271,7 @@ public sealed partial class AdminVerbSystem
         {
             Text = bloodCultName,
             Category = VerbCategory.Antag,
-            Icon = new SpriteSpecifier.Rsi(new ResPath("/Textures/_Abisfera/WhiteDream/BloodCult/cult_hud.rsi"), "cult_member"),
+            Icon = new SpriteSpecifier.Rsi(new ResPath("/Textures/Objects/Weapons/Melee/cult_dagger.rsi"), "icon"),
             Act = () =>
             {
                 _antag.ForceMakeAntag<BloodCultRuleComponent>(targetPlayer, "BloodCult");

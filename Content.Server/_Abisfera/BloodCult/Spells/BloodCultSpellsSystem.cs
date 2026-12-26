@@ -82,18 +82,21 @@ public sealed class BloodCultSpellsSystem : EntitySystem
         if (args.User != args.Target)
             return;
 
+        // Not VerbCategory.Antag — those show as broken pink antag icons in the menu.
+        // Keep as regular examine verbs with dagger icon.
+        var daggerIcon = new SpriteSpecifier.Rsi(new ResPath("/Textures/Objects/Weapons/Melee/cult_dagger.rsi"), "icon");
         var addVerb = new ExamineVerb
         {
-            Category = VerbCategory.Antag,
             Text = Loc.GetString("blood-cult-select-spells-verb"),
             Priority = 1,
+            Icon = daggerIcon,
             Act = () => SelectBloodSpells(cultist)
         };
         var removeVerb = new ExamineVerb
         {
-            Category = VerbCategory.Antag,
             Text = Loc.GetString("blood-cult-remove-spells-verb"),
             Priority = 0,
+            Icon = daggerIcon,
             Act = () => RemoveBloodSpells(cultist)
         };
 

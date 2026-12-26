@@ -58,18 +58,18 @@ public sealed class CultGirderSystem : EntitySystem
             return;
         }
 
-        var protoId = MetaData(args.Used).EntityPrototype?.ID;
-        if (protoId is not ("RunedMetal" or "RunedMetal1" or "RunedMetalSheets"))
+        // Accept any stack of RunedMetalSheets (RunedMetal, RunedMetal1, RunedMetal4, RunedMetal20, ...)
+        if (!TryComp<StackComponent>(args.Used, out var stack) || stack.StackTypeId != "RunedMetalSheets")
             return;
 
-        if (!TryComp<StackComponent>(args.Used, out var stack) || stack.Count < MetalToWall)
+        if (stack.Count < MetalToWall)
         {
             _popup.PopupEntity(Loc.GetString("cult-metal-not-enough", ("amount", MetalToWall)), girder, args.User);
             return;
         }
 
         args.Handled = true;
-        _stack.ReduceCount(args.Used, MetalToWall);
+        _stack.ReduceCount((args.Used, stack), MetalToWall);
 
         var pos = Transform(girder).Coordinates;
         Del(girder.Owner);

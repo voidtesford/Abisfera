@@ -41,16 +41,20 @@
       path: /Audio/Misc/narsie_rises.ogg
     color: red
   - type: CargoSellBlacklist
-  # big nar'sie needs to see the universe
   - type: ContentEye
     maxZoom: 2.0,2.0
+  # Override BaseMob KinematicController so RandomWalk works
+  - type: Physics
+    bodyType: Dynamic
+    bodyStatus: InAir
+  - type: CanMoveInAir
   - type: Fixtures
     fixtures:
       EventHorizonCollider:
         shape:
           !type:PhysShapeCircle
-            radius: 5
-        hard: false
+            radius: 0.5
+        hard: true
         restitution: 0.8
         density: 99999
         mask:
@@ -60,16 +64,32 @@
       EventHorizonConsumer:
         shape:
           !type:PhysShapeCircle
-            radius: 5
+            radius: 0.5
         hard: false
         mask:
         - SingularityLayer
         layer:
         - SingularityLayer
-  - type: Input
-    context: "ghost"
-  - type: MovementIgnoreGravity
-  # narnar hears all
+  # Abisfera: do NOT destroy tiles/entities
+  - type: EventHorizon
+    radius: 0
+    consumeTiles: false
+    consumeEntities: false
+    canBreachContainment: false
+  - type: GravityWell
+    baseRadialAcceleration: 2
+    maxRange: 4
+  # Same as singularity movement
+  - type: RandomWalk
+    maxSpeed: 2.5
+    minSpeed: 1.875
+    stepOnStartup: true
+  - type: NarsieCorruption
+    radius: 6
+    interval: 1.0
+    harvesterProto: ConstructHarvester
+  - type: Clickable
+  - type: InteractionOutline
   - type: IntrinsicRadioReceiver
   - type: ActiveRadio
     channels:
@@ -85,16 +105,6 @@
     - Supply
     - Syndicate
     globalReceive: true
-  - type: Physics
-    bodyStatus: InAir
-  - type: CanMoveInAir
-  # singulose components
-  - type: EventHorizon
-    radius: 5
-    canBreachContainment: true
-  - type: GravityWell
-    baseRadialAcceleration: 6
-    maxRange: 8
   - type: Tag
     tags:
     - GhostOnlyWarp
