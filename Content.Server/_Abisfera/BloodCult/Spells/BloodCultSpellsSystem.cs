@@ -1,3 +1,4 @@
+using Robust.Shared.GameObjects;
 ﻿using Content.Shared.Actions.Components;
 using Content.Server.Actions;
 using Content.Server.DoAfter;
@@ -149,8 +150,10 @@ public sealed class BloodCultSpellsSystem : EntitySystem
             return;
 
         var action = _actions.AddAction(cultist, args.ActionProtoId);
-        if (action.HasValue)
-            cultist.Comp.SelectedSpells.Add(action.Value);
+        if (action is { } actionUid && HasComp<ActionComponent>(actionUid))
+            cultist.Comp.SelectedSpells.Add(actionUid);
+        else
+            _popup.PopupEntity(Loc.GetString("blood-cult-spell-failed"), cultist, cultist, PopupType.Medium);
     }
 
     #endregion
@@ -196,6 +199,27 @@ public sealed class BloodCultSpellsSystem : EntitySystem
 
     #region Helpers
 
+    private void EnsureRadialUi(EntityUid uid)
+    {
+        var uiComp = EnsureComp<UserInterfaceComponent>(uid);
+        _ui.SetUi((uid, uiComp), RadialSelectorUiKey.Key, new InterfaceData("RadialSelectorMenuBUI"));
+    }
+
+    private static SpriteSpecifier SpellIcon(string state) =>
+        new SpriteSpecifier.Rsi(new ResPath("/Textures/_Abisfera/WhiteDream/BloodCult/actions.rsi"), state);
+
+    private static SpriteSpecifier? IconForSpellProto(string protoId) => protoId switch
+    {
+        "ActionBloodCultStun" => SpellIcon("stun"),
+        "ActionBloodCultTeleport" => SpellIcon("teleport"),
+        "ActionBloodCultEmp" => SpellIcon("create_emp"),
+        "ActionBloodCultShadowShackles" => SpellIcon("shackles"),
+        "ActionBloodCultTwistedConstruction" => SpellIcon("transmute"),
+        "ActionBloodCultSummonCombatEquipment" => SpellIcon("summon_combat_equipment"),
+        "ActionBloodCultSummonRitualDagger" => SpellIcon("summon_dagger"),
+        "ActionBloodCultBloodRites" => SpellIcon("blood_rites"),
+        _ => SpellIcon("blood_spells"),
+    };
     private void SelectBloodSpells(Entity<BloodCultSpellsHolderComponent> cultist)
     {
         if (cultist.Comp.SelectedSpells.Count >= cultist.Comp.MaxSpells)
@@ -206,7 +230,6 @@ public sealed class BloodCultSpellsSystem : EntitySystem
 
         cultist.Comp.AddSpellsMode = true;
 
-        // Abisfera: hardcoded pool (no psionicPowerPool prototype on this tree)
         string[] spellPool =
         [
             "ActionBloodCultStun",
@@ -221,23 +244,19 @@ public sealed class BloodCultSpellsSystem : EntitySystem
 
         var radialList = new List<RadialSelectorEntry>();
         foreach (var spellId in spellPool)
-        {
-            var entry = new RadialSelectorEntry
-            {
-                Prototype = spellId
-            };
+            radialList.Add(new RadialSelectorEntry { Prototype = spellId, Icon = IconForSpellProto(spellId) });
 
-            radialList.Add(entry);
-        }
-
+        EnsureRadialUi(cultist.Owner);
         var state = new RadialSelectorState(radialList, true);
-
         _ui.SetUiState(cultist.Owner, RadialSelectorUiKey.Key, state);
-        _ui.TryToggleUi(cultist.Owner, RadialSelectorUiKey.Key, cultist.Owner);
+        _ui.OpenUi(cultist.Owner, RadialSelectorUiKey.Key, cultist.Owner);
     }
 
     private void RemoveBloodSpells(Entity<BloodCultSpellsHolderComponent> cultist)
     {
+        // Clean dead/invalid action refs
+        cultist.Comp.SelectedSpells.RemoveAll(uid => TerminatingOrDeleted(uid) || !HasComp<ActionComponent>(uid));
+
         if (cultist.Comp.SelectedSpells.Count == 0)
         {
             _popup.PopupEntity(Loc.GetString("blood-cult-no-spells"), cultist, cultist, PopupType.Medium);
@@ -249,19 +268,20 @@ public sealed class BloodCultSpellsSystem : EntitySystem
         var radialList = new List<RadialSelectorEntry>();
         foreach (var spell in cultist.Comp.SelectedSpells)
         {
-            var entry = new RadialSelectorEntry
+            var protoId = MetaData(spell).EntityPrototype?.ID ?? spell.ToString();
+            radialList.Add(new RadialSelectorEntry
             {
+                // For remove mode SelectedItem must be EntityUid string
                 Prototype = spell.ToString(),
-                Icon = GetActionIcon(spell)
-            };
-
-            radialList.Add(entry);
+                Icon = GetActionIcon(spell) ?? SpellIcon("blood_spells") ?? new SpriteSpecifier.Rsi(
+                    new ResPath("/Textures/_Abisfera/WhiteDream/BloodCult/actions.rsi"), "stun"),
+            });
         }
 
+        EnsureRadialUi(cultist.Owner);
         var state = new RadialSelectorState(radialList, true);
-
         _ui.SetUiState(cultist.Owner, RadialSelectorUiKey.Key, state);
-        _ui.TryToggleUi(cultist.Owner, RadialSelectorUiKey.Key, cultist.Owner);
+        _ui.OpenUi(cultist.Owner, RadialSelectorUiKey.Key, cultist.Owner);
     }
 
     private SpriteSpecifier? GetActionIcon(EntityUid actionUid)

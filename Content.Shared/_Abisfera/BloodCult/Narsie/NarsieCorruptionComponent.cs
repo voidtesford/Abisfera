@@ -5,9 +5,6 @@ using Robust.Shared.Prototypes;
 
 namespace Content.Shared._Abisfera.BloodCult.Narsie;
 
-/// <summary>
-/// Nar'Sie walks, corrupts structure in radius, gibs living; cultists/ghosts become harvesters.
-/// </summary>
 [RegisterComponent, NetworkedComponent]
 public sealed partial class NarsieCorruptionComponent : Component
 {
@@ -15,7 +12,7 @@ public sealed partial class NarsieCorruptionComponent : Component
     public float Radius = 6f;
 
     [DataField]
-    public float Interval = 1f;
+    public float Interval = 0.8f;
 
     [DataField]
     public EntProtoId WallProto = "WallCult";

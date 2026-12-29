@@ -61,7 +61,7 @@ public class RadialSelectorMenuBUIBase : BoundUserInterface
                 {
                     var name = GetName(entry.Prototype);
                     var icons = GetTextures(entry);
-                    var button = CreateButton(name, icons);
+                    var button = CreateButton(name, icons.Count > 0 ? icons[0] : FallbackTexture()[0]);
                     button.OnButtonUp += _ =>
                     {
                         SendPredictedMessage(new RadialSelectorSelectedMessage(entry.Prototype));

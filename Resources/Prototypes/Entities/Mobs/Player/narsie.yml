@@ -24,14 +24,14 @@
     layers:
     - state: spawn
       shader: unshaded
-  # spawn animation lasts 3.5 seconds
   - type: TimedDespawn
     lifetime: 3.5
   - type: SpawnOnDespawn
     prototype: MobNarsie
 
 - type: entity
-  parent: [MobNarsieBase, BaseMob]
+  # No BaseMob — keeps RandomWalk alive
+  parent: MobNarsieBase
   id: MobNarsie
   components:
   - type: AnnounceOnSpawn
@@ -43,50 +43,33 @@
   - type: CargoSellBlacklist
   - type: ContentEye
     maxZoom: 2.0,2.0
-  # Override BaseMob KinematicController so RandomWalk works
   - type: Physics
     bodyType: Dynamic
     bodyStatus: InAir
   - type: CanMoveInAir
   - type: Fixtures
     fixtures:
-      EventHorizonCollider:
-        shape:
-          !type:PhysShapeCircle
-            radius: 0.5
-        hard: true
-        restitution: 0.8
-        density: 99999
-        mask:
-        - SingularityLayer
-        layer:
-        - SingularityLayer
-      EventHorizonConsumer:
+      soft:
         shape:
           !type:PhysShapeCircle
             radius: 0.5
         hard: false
+        density: 99999
         mask:
-        - SingularityLayer
+        - GhostImpassable
         layer:
-        - SingularityLayer
-  # Abisfera: do NOT destroy tiles/entities
-  - type: EventHorizon
-    radius: 0
-    consumeTiles: false
-    consumeEntities: false
-    canBreachContainment: false
+        - GhostImpassable
+  # NO EventHorizon — even with consume flags off, collide still deletes entities
   - type: GravityWell
     baseRadialAcceleration: 2
     maxRange: 4
-  # Same as singularity movement
   - type: RandomWalk
     maxSpeed: 2.5
     minSpeed: 1.875
     stepOnStartup: true
   - type: NarsieCorruption
     radius: 6
-    interval: 1.0
+    interval: 0.8
     harvesterProto: ConstructHarvester
   - type: Clickable
   - type: InteractionOutline
@@ -108,9 +91,3 @@
   - type: Tag
     tags:
     - GhostOnlyWarp
-  - type: WarpPoint
-    follow: true
-    location: Nar'Sie
-    blacklist:
-      tags:
-      - GhostOnlyWarp

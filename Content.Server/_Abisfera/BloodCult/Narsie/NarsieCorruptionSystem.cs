@@ -13,14 +13,13 @@ using Content.Shared.Popups;
 using Content.Shared.Verbs;
 using Robust.Shared.Map;
 using Robust.Shared.Map.Components;
-using Robust.Shared.Random;
 using Robust.Shared.Utility;
 
 namespace Content.Server._Abisfera.BloodCult.Narsie;
 
 /// <summary>
-/// Corrupts floors/walls/airlocks. Gibs mobs. Cultists + ghosts -> harvester.
-/// Ghosts use context verb (cannot normal-click).
+/// Corrupts floors / normal walls / normal airlocks. Never destroys via EventHorizon.
+/// Skips shutters, blast doors, radiation shutters.
 /// </summary>
 public sealed class NarsieCorruptionSystem : EntitySystem
 {
@@ -28,7 +27,6 @@ public sealed class NarsieCorruptionSystem : EntitySystem
     [Dependency] private readonly ITileDefinitionManager _tileDef = default!;
     [Dependency] private readonly EntityLookupSystem _lookup = default!;
     [Dependency] private readonly SharedTransformSystem _xform = default!;
-    [Dependency] private readonly IRobustRandom _random = default!;
     [Dependency] private readonly MindSystem _mind = default!;
     [Dependency] private readonly BodySystem _body = default!;
     [Dependency] private readonly SharedPopupSystem _popup = default!;
@@ -36,27 +34,10 @@ public sealed class NarsieCorruptionSystem : EntitySystem
     public override void Initialize()
     {
         base.Initialize();
-        SubscribeLocalEvent<NarsieCorruptionComponent, GetVerbsEvent<AlternativeVerb>>(OnAltVerb);
-        SubscribeLocalEvent<NarsieCorruptionComponent, GetVerbsEvent<Verb>>(OnVerb);
+        SubscribeLocalEvent<NarsieCorruptionComponent, GetVerbsEvent<Verb>>(OnGetVerb);
     }
 
-    private void OnAltVerb(Entity<NarsieCorruptionComponent> narsie, ref GetVerbsEvent<AlternativeVerb> args)
-    {
-        if (!HasComp<GhostComponent>(args.User))
-            return;
-
-        var user = args.User;
-        args.Verbs.Add(new AlternativeVerb
-        {
-            Text = Loc.GetString("narsie-verb-become-harvester"),
-            Icon = new SpriteSpecifier.Rsi(new ResPath("/Textures/Mobs/Demons/narsie.rsi"), "narsie"),
-            Priority = 10,
-            DoContactInteraction = false,
-            Act = () => BecomeHarvester(narsie, user),
-        });
-    }
-
-    private void OnVerb(Entity<NarsieCorruptionComponent> narsie, ref GetVerbsEvent<Verb> args)
+    private void OnGetVerb(Entity<NarsieCorruptionComponent> narsie, ref GetVerbsEvent<Verb> args)
     {
         if (!HasComp<GhostComponent>(args.User))
             return;
@@ -66,7 +47,7 @@ public sealed class NarsieCorruptionSystem : EntitySystem
         {
             Text = Loc.GetString("narsie-verb-become-harvester"),
             Icon = new SpriteSpecifier.Rsi(new ResPath("/Textures/Mobs/Demons/narsie.rsi"), "narsie"),
-            Priority = 10,
+            Priority = 20,
             DoContactInteraction = false,
             Act = () => BecomeHarvester(narsie, user),
         });
@@ -83,11 +64,13 @@ public sealed class NarsieCorruptionSystem : EntitySystem
             return;
         }
 
-        var coords = Transform(narsie).Coordinates;
+        var coords = Transform(narsie).Coordinates.Offset(new Vector2(1.2f, 0f));
         var harvester = Spawn(narsie.Comp.HarvesterProto, coords);
-        _mind.TransferTo(mindId, harvester);
+        _mind.TransferTo(mindId, harvester, ghostCheckOverride: true);
         _popup.PopupEntity(Loc.GetString("narsie-ghost-harvester"), harvester, harvester);
-        QueueDel(user);
+
+        if (!TerminatingOrDeleted(user) && HasComp<GhostComponent>(user))
+            QueueDel(user);
     }
 
     public override void Update(float frameTime)
@@ -109,6 +92,16 @@ public sealed class NarsieCorruptionSystem : EntitySystem
         }
     }
 
+    private static bool IsShutterOrBlast(string? id)
+    {
+        if (id is null)
+            return false;
+        return id.Contains("Shutter", StringComparison.OrdinalIgnoreCase)
+               || id.Contains("BlastDoor", StringComparison.OrdinalIgnoreCase)
+               || id.Contains("Blast", StringComparison.OrdinalIgnoreCase)
+                  && id.Contains("Door", StringComparison.OrdinalIgnoreCase);
+    }
+
     private void CorruptAndGib(EntityUid narsie, NarsieCorruptionComponent comp, TransformComponent xform)
     {
         if (xform.GridUid is not { } gridUid || !TryComp<MapGridComponent>(gridUid, out var grid))
@@ -118,30 +111,31 @@ public sealed class NarsieCorruptionSystem : EntitySystem
         var radius = comp.Radius;
         var r2 = radius * radius;
 
-        var samples = Math.Max(16, (int)(radius * radius));
-        for (var i = 0; i < samples; i++)
+        var centerTile = _map.WorldToTile(gridUid, grid, center);
+        var rInt = (int)Math.Ceiling(radius);
+        for (var x = -rInt; x <= rInt; x++)
         {
-            var offset = new Vector2(
-                _random.NextFloat(-radius, radius),
-                _random.NextFloat(-radius, radius));
-            if (offset.LengthSquared() > r2)
-                continue;
-
-            var tilePos = _map.WorldToTile(gridUid, grid, center + offset);
-            var tileRef = _map.GetTileRef(gridUid, grid, tilePos);
-            if (tileRef.Tile.IsEmpty)
-                continue;
-
-            try
+            for (var y = -rInt; y <= rInt; y++)
             {
-                var def = _tileDef[tileRef.Tile.TypeId];
-                if (def.ID == comp.FloorTile || def.ID == "Space")
+                if (x * x + y * y > r2)
                     continue;
-                _map.SetTile(gridUid, grid, tilePos, new Tile(_tileDef[comp.FloorTile].TileId));
-            }
-            catch
-            {
-                // CultFloor missing
+
+                var tilePos = new Vector2i(centerTile.X + x, centerTile.Y + y);
+                var tileRef = _map.GetTileRef(gridUid, grid, tilePos);
+                if (tileRef.Tile.IsEmpty)
+                    continue;
+
+                try
+                {
+                    var def = _tileDef[tileRef.Tile.TypeId];
+                    if (def.ID == comp.FloorTile || def.ID == "Space")
+                        continue;
+                    _map.SetTile(gridUid, grid, tilePos, new Tile(_tileDef[comp.FloorTile].TileId));
+                }
+                catch
+                {
+                    // CultFloor missing
+                }
             }
         }
 
@@ -151,7 +145,7 @@ public sealed class NarsieCorruptionSystem : EntitySystem
             if (ent == narsie || TerminatingOrDeleted(ent))
                 continue;
 
-            if ((_xform.GetWorldPosition(ent) - center).LengthSquared() > r2)
+            if ((_xform.GetWorldPosition(Transform(ent)) - center).LengthSquared() > r2)
                 continue;
 
             var id = MetaData(ent).EntityPrototype?.ID;
@@ -160,6 +154,10 @@ public sealed class NarsieCorruptionSystem : EntitySystem
                 or "ConstructJuggernaut" or "ConstructArtificer" or "ConstructWraith"
                 or "ConstructJuggernautHoly" or "ConstructArtificerHoly" or "ConstructWraithHoly"
                 or "ShadeCult" or "WallCult" or "CultDoor" or "CultGirder")
+                continue;
+
+            // Never convert shutters / blast doors / radiation shutters
+            if (IsShutterOrBlast(id))
                 continue;
 
             if (id != null && id.StartsWith("Wall"))
@@ -172,8 +170,17 @@ public sealed class NarsieCorruptionSystem : EntitySystem
                 continue;
             }
 
-            if (HasComp<DoorComponent>(ent) && id is not null && !id.Contains("Cult"))
+            // Normal airlocks / doors only (not shutters — already filtered)
+            if (HasComp<FirelockComponent>(ent))
+                continue;
+
+            if (HasComp<DoorComponent>(ent) && id is not null && !id.Contains("Cult") && !id.Contains("Firelock", StringComparison.OrdinalIgnoreCase))
             {
+                // Extra safety: shutter-like doors without matching id pattern
+                if (id.Contains("Shutter", StringComparison.OrdinalIgnoreCase)
+                    || id.Contains("Blast", StringComparison.OrdinalIgnoreCase))
+                    continue;
+
                 var pos = Transform(ent).Coordinates;
                 QueueDel(ent);
                 var door = Spawn(comp.DoorProto, pos);
@@ -203,8 +210,8 @@ public sealed class NarsieCorruptionSystem : EntitySystem
 
         if (isCultist && mindId != null)
         {
-            var harvester = Spawn(comp.HarvesterProto, coords);
-            _mind.TransferTo(mindId.Value, harvester);
+            var harvester = Spawn(comp.HarvesterProto, coords.Offset(new Vector2(0.5f, 0f)));
+            _mind.TransferTo(mindId.Value, harvester, ghostCheckOverride: true);
             _popup.PopupEntity(Loc.GetString("narsie-cultist-harvester"), harvester, harvester);
         }
 
